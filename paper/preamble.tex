@@ -1,10 +1,102 @@
+% ============================================================
+% Chas Campbell Gravitational Engine
+% Scientific Research Paper
+% Preamble
+% ============================================================
+
+% ------------------------------------------------------------
+% Language and encoding
+% ------------------------------------------------------------
+
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage[french]{babel}
 
+% ------------------------------------------------------------
+% Mathematics
+% ------------------------------------------------------------
+
 \usepackage{amsmath}
 \usepackage{amssymb}
+\usepackage{amsfonts}
 
-\usepackage[a4paper,margin=2.5cm]{geometry}
+% ------------------------------------------------------------
+% Physics
+% ------------------------------------------------------------
+
+\usepackage{physics}
+
+% ------------------------------------------------------------
+% Units
+% ------------------------------------------------------------
+
+\usepackage{siunitx}
+
+\sisetup{
+    locale = FR,
+    per-mode = symbol
+}
+
+% ------------------------------------------------------------
+% Figures
+% ------------------------------------------------------------
+
+\usepackage{graphicx}
+\usepackage{float}
+
+% ------------------------------------------------------------
+% Diagrams and plots
+% ------------------------------------------------------------
+
+\usepackage{tikz}
+\usepackage{pgfplots}
+
+\pgfplotsset{
+    compat=1.18
+}
+
+% ------------------------------------------------------------
+% Tables
+% ------------------------------------------------------------
+
+\usepackage{booktabs}
+\usepackage{array}
+
+% ------------------------------------------------------------
+% Page layout
+% ------------------------------------------------------------
+
+\usepackage[
+    a4paper,
+    margin=2.5cm
+]{geometry}
+
+% ------------------------------------------------------------
+% Scientific environments
+% ------------------------------------------------------------
+
+\usepackage{amsthm}
+
+\newtheorem{definition}{Definition}[section]
+\newtheorem{assumption}{Assumption}[section]
+\newtheorem{hypothesis}{Hypothesis}[section]
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{result}{Result}[section]
+
+\theoremstyle{remark}
+
+\newtheorem{remark}{Remark}[section]
+
+% ------------------------------------------------------------
+% References
+% ------------------------------------------------------------
 
 \usepackage{hyperref}
+\usepackage{cleveref}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    citecolor=blue,
+    urlcolor=blue
+}

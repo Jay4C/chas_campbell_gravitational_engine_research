@@ -1,0 +1,308 @@
+\section{Assumptions}
+
+The theoretical model is developed under a set of explicit assumptions.
+These assumptions define the physical system to be studied, the mathematical
+idealizations adopted, and the limits within which the subsequent analysis
+is intended to apply.
+
+The purpose of these assumptions is not to establish the validity of the
+Chas Campbell Gravitational Engine a priori. Rather, they provide a clearly
+defined framework from which the proposed mechanism can be analyzed using
+classical mechanics, gravitational potential energy, rotational dynamics,
+and energy conservation.
+
+\subsection{Mechanical assumptions}
+
+The machine is modeled as a mechanical system composed of rigid bodies,
+rotating elements, support structures, and a flywheel or equivalent rotating
+inertia.
+
+Unless otherwise specified, the principal mechanical components are assumed
+to behave as rigid bodies. Deformation of structural components is neglected
+in the first-order model.
+
+The following assumptions are adopted:
+
+\begin{itemize}
+    \item mechanical components have well-defined masses and moments of
+    inertia;
+    \item bearings and mechanical supports maintain the prescribed geometric
+    constraints;
+    \item the relevant rotating elements share a common reference axis when
+    represented by the reduced rotational model;
+    \item structural deformation is neglected unless explicitly introduced
+    in a subsequent model;
+    \item backlash, clearances, and microscopic mechanical imperfections are
+    initially neglected;
+    \item friction and other dissipative effects are introduced separately
+    as loss mechanisms.
+\end{itemize}
+
+These assumptions permit the machine to be represented initially as a
+deterministic mechanical system with a finite number of generalized
+coordinates.
+
+\subsection{Gravitational assumptions}
+
+The gravitational field is initially assumed to be uniform over the spatial
+extent of the machine.
+
+The gravitational acceleration is therefore represented by the constant
+
+\begin{equation}
+    g \simeq \SI{9.81}{\meter\per\second\squared}.
+\end{equation}
+
+Under this approximation, the gravitational potential energy of a mass $m$
+located at height $h$ relative to a chosen reference level is
+
+\begin{equation}
+    U_g = mgh.
+\end{equation}
+
+For a system containing several masses, the total gravitational potential
+energy is written as
+
+\begin{equation}
+    U_g = \sum_i m_i g h_i.
+\end{equation}
+
+The choice of the zero level for gravitational potential energy is arbitrary;
+only differences in potential energy are physically relevant.
+
+The uniform-field approximation is appropriate provided that the dimensions
+of the machine remain sufficiently small compared with the characteristic
+length scale over which the terrestrial gravitational field changes
+appreciably.
+
+\subsection{Rotational assumptions}
+
+Rotational motion is described using classical rigid-body mechanics.
+
+For a rotating body with moment of inertia $I$ and angular velocity
+$\omega$, the rotational kinetic energy is
+
+\begin{equation}
+    T_{\mathrm{rot}} = \frac{1}{2} I \omega^2.
+\end{equation}
+
+The corresponding angular momentum about the rotational axis is
+
+\begin{equation}
+    L = I\omega.
+\end{equation}
+
+When the moment of inertia is constant, the rotational equation of motion
+takes the form
+
+\begin{equation}
+    I\dot{\omega} = \sum \tau,
+\end{equation}
+
+where $\tau$ denotes the applied torque about the relevant axis.
+
+For a system in which the moment of inertia varies with time or configuration,
+the more general expression
+
+\begin{equation}
+    \frac{d}{dt}(I\omega) = \sum \tau
+\end{equation}
+
+is used.
+
+The distinction between these two cases is important because changes in mass
+distribution may modify the rotational dynamics without necessarily
+representing the creation of mechanical energy.
+
+\subsection{Energy assumptions}
+
+The analysis is based on the conservation of energy.
+
+For an isolated mechanical system, the total mechanical energy is written as
+
+\begin{equation}
+    E_{\mathrm{mech}}
+    =
+    T_{\mathrm{trans}}
+    +
+    T_{\mathrm{rot}}
+    +
+    U_g
+    +
+    U_{\mathrm{other}},
+\end{equation}
+
+where the individual terms represent translational kinetic energy,
+rotational kinetic energy, gravitational potential energy, and any other
+conservative potential-energy contributions included in the model.
+
+For a real machine, dissipative processes must also be considered. The
+available mechanical energy may therefore be represented schematically as
+
+\begin{equation}
+    E_{\mathrm{out}}
+    =
+    E_{\mathrm{in}}
+    +
+    \Delta U_g
+    +
+    \Delta T
+    -
+    E_{\mathrm{loss}},
+\end{equation}
+
+where $E_{\mathrm{loss}}$ represents energy dissipated through friction,
+electrical resistance, aerodynamic drag, deformation, vibration, heat, and
+other irreversible processes.
+
+No assumption of net energy creation is made in the present model.
+
+In particular, gravitational potential energy is treated as an energy-storage
+term rather than as an independent energy source. Any sustained cyclic
+operation must therefore be evaluated by comparing the energy supplied to
+and extracted from the complete system over a full operating cycle.
+
+\subsection{Motor and generator assumptions}
+
+Where an electric motor or generator is included in the model, the
+electromechanical conversion process is represented explicitly.
+
+For an ideal rotational electromechanical converter, mechanical power is
+
+\begin{equation}
+    P_{\mathrm{mech}} = \tau \omega.
+\end{equation}
+
+For a real converter, the electrical and mechanical powers are related through
+an efficiency parameter $\eta$ satisfying
+
+\begin{equation}
+    0 < \eta \leq 1.
+\end{equation}
+
+The idealized conversion relations will initially be used to establish the
+fundamental dynamics. Losses and non-ideal conversion efficiencies will then
+be introduced in the corresponding machine model.
+
+The motor and generator are not assumed to provide a net source of energy.
+They are treated as devices that convert energy between electrical and
+mechanical forms.
+
+\subsection{Flywheel assumptions}
+
+The flywheel is modeled initially as a rigid rotating body characterized by
+its mass distribution and moment of inertia.
+
+Its rotational kinetic energy is
+
+\begin{equation}
+    E_{\mathrm{flywheel}}
+    =
+    \frac{1}{2}I_f\omega_f^2,
+\end{equation}
+
+where $I_f$ is the flywheel moment of inertia and $\omega_f$ is its angular
+velocity.
+
+For a flywheel whose angular velocity changes between $\omega_1$ and
+$\omega_2$, the corresponding change in stored rotational energy is
+
+\begin{equation}
+    \Delta E_{\mathrm{flywheel}}
+    =
+    \frac{1}{2}I_f
+    \left(
+        \omega_2^2-\omega_1^2
+    \right).
+\end{equation}
+
+The flywheel is therefore considered an energy-storage element. Its ability
+to smooth power fluctuations or temporarily release stored energy must not
+be interpreted as generation of net energy.
+
+\subsection{Loss assumptions}
+
+The first-order analytical model may initially neglect secondary losses in
+order to isolate the fundamental mechanism.
+
+However, the complete physical model is expected to include at least the
+following loss mechanisms:
+
+\begin{itemize}
+    \item bearing and mechanical friction;
+    \item aerodynamic drag;
+    \item electrical resistance;
+    \item motor and generator conversion losses;
+    \item structural deformation and vibration;
+    \item losses associated with mechanical transmission.
+\end{itemize}
+
+The total dissipated power can subsequently be represented by
+
+\begin{equation}
+    P_{\mathrm{loss}}
+    =
+    P_{\mathrm{friction}}
+    +
+    P_{\mathrm{aero}}
+    +
+    P_{\mathrm{electrical}}
+    +
+    P_{\mathrm{conversion}}
+    +
+    P_{\mathrm{other}}.
+\end{equation}
+
+The ideal model and the loss-inclusive model will be treated separately so
+that the effect of each loss mechanism can be identified.
+
+\subsection{Initial and boundary conditions}
+
+The state of the machine is defined by the positions, velocities, angular
+positions, angular velocities, and relevant electrical variables required by
+the selected mathematical model.
+
+Initial conditions must be specified before any numerical simulation is
+performed.
+
+For a generic rotating component, the initial state may be represented by
+
+\begin{equation}
+    \theta(0) = \theta_0,
+    \qquad
+    \omega(0) = \omega_0.
+\end{equation}
+
+Additional initial conditions will be introduced when multiple degrees of
+freedom or electrical states are included.
+
+The boundary conditions must also specify the mechanical constraints imposed
+by the support structure and the interaction between the machine and its
+environment.
+
+\subsection{Model limitations}
+
+The assumptions introduced above define an idealized theoretical model and
+therefore impose limitations on the conclusions that can be drawn from it.
+
+In particular:
+
+\begin{itemize}
+    \item the uniform gravitational-field approximation does not describe
+    variations in gravitational acceleration over large distances;
+    \item rigid-body modeling does not capture structural deformation;
+    \item idealized bearings do not reproduce all real mechanical losses;
+    \item simplified motor and generator models do not capture every
+    electromechanical effect;
+    \item numerical simulations are dependent on the accuracy of the
+    parameters and initial conditions supplied to them.
+\end{itemize}
+
+Most importantly, the mathematical model must distinguish between transient
+energy release and sustained cyclic energy production. A temporary increase
+in output power or rotational speed is not, by itself, evidence of a net
+energy gain.
+
+The subsequent chapters therefore evaluate the proposed mechanism through
+explicit equations of motion and energy balances rather than assuming the
+existence of a net energy surplus.

@@ -1,0 +1,645 @@
+\section{Mathematical Model}
+
+This chapter defines the mathematical framework used to represent the
+Chas Campbell Gravitational Engine as a coupled mechanical and
+electromechanical system. The purpose of the model is to establish
+explicit state variables, governing equations, constraints, and
+energy-flow relationships that can subsequently be implemented in
+numerical simulations.
+
+The mathematical model is formulated without assuming that the proposed
+machine produces net positive energy. Such a conclusion must follow, if
+at all, from the complete dynamical and energy analysis.
+
+\subsection{System Representation}
+
+The machine is represented as a collection of mechanically coupled
+subsystems. Depending on the level of abstraction, these subsystems may
+include:
+
+\begin{itemize}
+    \item gravitationally loaded masses or moving elements;
+    \item rotating elements;
+    \item one or more flywheels;
+    \item shafts and mechanical couplings;
+    \item an electric motor;
+    \item an electric generator;
+    \item mechanical and electrical loads.
+\end{itemize}
+
+The generalized state of the system may be written as
+
+\begin{equation}
+    \mathbf{x}(t)
+    =
+    \begin{bmatrix}
+        \mathbf{q}(t) \\
+        \dot{\mathbf{q}}(t) \\
+        \boldsymbol{\omega}(t) \\
+        \mathbf{i}(t)
+    \end{bmatrix},
+\end{equation}
+
+where $\mathbf{q}$ denotes the generalized positional coordinates,
+$\dot{\mathbf{q}}$ their corresponding velocities,
+$\boldsymbol{\omega}$ the angular velocities of the rotating elements,
+and $\mathbf{i}$ the electrical current variables.
+
+The exact dimension of $\mathbf{x}$ depends on the mechanical
+configuration selected for the final machine model.
+
+\subsection{Generalized Coordinates}
+
+For each independently moving mechanical degree of freedom, a
+generalized coordinate is introduced. A translational coordinate is
+denoted by
+
+\begin{equation}
+    x_i(t),
+\end{equation}
+
+while a rotational coordinate is denoted by
+
+\begin{equation}
+    \theta_j(t).
+\end{equation}
+
+The corresponding translational and angular velocities are
+
+\begin{equation}
+    v_i(t) = \dot{x}_i(t)
+\end{equation}
+
+and
+
+\begin{equation}
+    \omega_j(t) = \dot{\theta}_j(t).
+\end{equation}
+
+The corresponding accelerations are
+
+\begin{equation}
+    a_i(t) = \ddot{x}_i(t)
+\end{equation}
+
+and
+
+\begin{equation}
+    \alpha_j(t) = \ddot{\theta}_j(t).
+\end{equation}
+
+These variables provide the basis for deriving the equations of motion.
+
+\subsection{Gravitational Potential Energy}
+
+For a mass $m_i$ located at height $h_i$ in a uniform gravitational
+field, the gravitational potential energy is
+
+\begin{equation}
+    U_{g,i} = m_i g h_i,
+\end{equation}
+
+where $g$ is the local gravitational acceleration.
+
+For a system containing several masses, the total gravitational
+potential energy is
+
+\begin{equation}
+    U_g
+    =
+    \sum_i m_i g h_i.
+\end{equation}
+
+If the height of a mass is a function of a generalized coordinate,
+then
+
+\begin{equation}
+    h_i = h_i(\mathbf{q}),
+\end{equation}
+
+and consequently
+
+\begin{equation}
+    U_g
+    =
+    \sum_i m_i g h_i(\mathbf{q}).
+\end{equation}
+
+The generalized gravitational force associated with coordinate $q_j$
+is therefore obtained from
+
+\begin{equation}
+    Q_{g,j}
+    =
+    -\frac{\partial U_g}{\partial q_j}.
+\end{equation}
+
+This formulation ensures that gravitational forces are derived
+consistently from the potential-energy description.
+
+\subsection{Translational Dynamics}
+
+For a translational mass $m_i$, Newton's second law gives
+
+\begin{equation}
+    m_i \ddot{x}_i
+    =
+    \sum F_i.
+\end{equation}
+
+A simplified vertical equation for a mass subject to gravity and an
+additional applied force may be written as
+
+\begin{equation}
+    m_i \ddot{h}_i
+    =
+    F_i - m_i g - F_{\mathrm{loss},i},
+\end{equation}
+
+where $F_i$ represents an applied force and
+$F_{\mathrm{loss},i}$ represents resistive forces.
+
+Possible loss mechanisms include friction, bearing resistance,
+aerodynamic drag, deformation, and other mechanical dissipation.
+
+\subsection{Rotational Dynamics}
+
+For a rotating body with moment of inertia $I_j$, the rotational
+equation of motion is
+
+\begin{equation}
+    I_j \dot{\omega}_j
+    =
+    \sum \tau_j.
+\end{equation}
+
+Equivalently,
+
+\begin{equation}
+    I_j \ddot{\theta}_j
+    =
+    \sum \tau_j.
+\end{equation}
+
+The net torque may be decomposed into driving, resisting, gravitational,
+motor, generator, and coupling contributions:
+
+\begin{equation}
+    I_j \dot{\omega}_j
+    =
+    \tau_{\mathrm{drive}}
+    +
+    \tau_{\mathrm{grav}}
+    +
+    \tau_{\mathrm{motor}}
+    -
+    \tau_{\mathrm{generator}}
+    -
+    \tau_{\mathrm{loss}}.
+\end{equation}
+
+The signs of individual terms depend on the chosen coordinate
+convention.
+
+\subsection{Torque--Force Relationship}
+
+When a tangential force $F$ acts at a radius $r$, the corresponding
+torque is
+
+\begin{equation}
+    \tau = rF.
+\end{equation}
+
+For a variable effective radius, the relationship becomes
+
+\begin{equation}
+    \tau(t) = r(t)F(t).
+\end{equation}
+
+This relationship is important when the geometry of the proposed
+mechanism causes the effective lever arm to change during operation.
+
+If the force itself depends on position, then the instantaneous torque
+can be expressed as
+
+\begin{equation}
+    \tau(\theta)
+    =
+    r(\theta)F(\theta).
+\end{equation}
+
+The mechanical work associated with a rotational displacement is
+
+\begin{equation}
+    W
+    =
+    \int_{\theta_1}^{\theta_2}
+    \tau(\theta)\,d\theta.
+\end{equation}
+
+\subsection{Rotational Kinetic Energy}
+
+The kinetic energy of a rotating rigid body is
+
+\begin{equation}
+    T_{\mathrm{rot}}
+    =
+    \frac{1}{2}I\omega^2.
+\end{equation}
+
+For several rotating components,
+
+\begin{equation}
+    T_{\mathrm{rot}}
+    =
+    \sum_j
+    \frac{1}{2}I_j\omega_j^2.
+\end{equation}
+
+The total rotational kinetic energy therefore depends on both the
+moments of inertia and the angular velocities of the rotating
+components.
+
+\subsection{Translational Kinetic Energy}
+
+For a translating mass, the kinetic energy is
+
+\begin{equation}
+    T_{\mathrm{trans}}
+    =
+    \frac{1}{2}mv^2.
+\end{equation}
+
+For several translating masses,
+
+\begin{equation}
+    T_{\mathrm{trans}}
+    =
+    \sum_i
+    \frac{1}{2}m_i v_i^2.
+\end{equation}
+
+The total mechanical kinetic energy can consequently be written as
+
+\begin{equation}
+    T
+    =
+    T_{\mathrm{trans}}
+    +
+    T_{\mathrm{rot}}.
+\end{equation}
+
+\subsection{Total Mechanical Energy}
+
+The ideal mechanical energy of the system is
+
+\begin{equation}
+    E_{\mathrm{mech}}
+    =
+    T + U_g + U_{\mathrm{other}},
+\end{equation}
+
+where $U_{\mathrm{other}}$ represents additional potential-energy
+terms when required by the mechanical configuration.
+
+For an ideal conservative mechanical system without external energy
+exchange,
+
+\begin{equation}
+    \frac{dE_{\mathrm{mech}}}{dt}=0.
+\end{equation}
+
+For the actual machine, dissipative effects and electromechanical
+energy transfers must be included.
+
+A more general energy balance is therefore
+
+\begin{equation}
+    \frac{dE_{\mathrm{mech}}}{dt}
+    =
+    P_{\mathrm{in}}
+    -
+    P_{\mathrm{out}}
+    -
+    P_{\mathrm{loss}},
+\end{equation}
+
+where $P_{\mathrm{in}}$ is externally supplied power,
+$P_{\mathrm{out}}$ is useful mechanical or electrical output power,
+and $P_{\mathrm{loss}}$ represents dissipative losses.
+
+\subsection{Flywheel Representation}
+
+A flywheel is represented by its moment of inertia $I_f$ and angular
+velocity $\omega_f$.
+
+Its stored rotational kinetic energy is
+
+\begin{equation}
+    E_f
+    =
+    \frac{1}{2}I_f\omega_f^2.
+\end{equation}
+
+The corresponding angular momentum is
+
+\begin{equation}
+    L_f = I_f\omega_f.
+\end{equation}
+
+For a constant moment of inertia,
+
+\begin{equation}
+    \frac{dE_f}{dt}
+    =
+    I_f\omega_f\dot{\omega}_f.
+\end{equation}
+
+Since mechanical power associated with a torque is
+
+\begin{equation}
+    P_{\mathrm{mech}}
+    =
+    \tau\omega,
+\end{equation}
+
+the flywheel equation can also be written as
+
+\begin{equation}
+    \frac{dE_f}{dt}
+    =
+    \tau_f\omega_f.
+\end{equation}
+
+A flywheel therefore acts as an energy-storage element. It does not,
+by itself, constitute an independent source of energy.
+
+\subsection{Motor Model}
+
+For an idealized electric motor, the mechanical power delivered to the
+shaft is
+
+\begin{equation}
+    P_{\mathrm{motor}}
+    =
+    \tau_m\omega_m.
+\end{equation}
+
+A simplified efficiency relationship is
+
+\begin{equation}
+    P_{\mathrm{mech,motor}}
+    =
+    \eta_m P_{\mathrm{elec,in}},
+\end{equation}
+
+where $\eta_m$ is the motor efficiency.
+
+Consequently,
+
+\begin{equation}
+    \tau_m\omega_m
+    =
+    \eta_m V_m I_m
+\end{equation}
+
+for a simplified steady-state representation.
+
+A more detailed motor model may subsequently introduce winding
+resistance, back electromotive force, inductance, and electromagnetic
+torque.
+
+\subsection{Generator Model}
+
+The generator converts mechanical power into electrical power.
+
+The mechanical input power is
+
+\begin{equation}
+    P_{\mathrm{gen,mech}}
+    =
+    \tau_g\omega_g.
+\end{equation}
+
+For an efficiency $\eta_g$, the electrical output power is
+
+\begin{equation}
+    P_{\mathrm{elec,out}}
+    =
+    \eta_g P_{\mathrm{gen,mech}}.
+\end{equation}
+
+Thus,
+
+\begin{equation}
+    P_{\mathrm{elec,out}}
+    =
+    \eta_g\tau_g\omega_g.
+\end{equation}
+
+The electromagnetic reaction torque exerted by the generator on the
+mechanical system must be included in the mechanical equation of
+motion.
+
+\subsection{Electromechanical Coupling}
+
+When a motor and generator are mechanically coupled through a common
+shaft, the shaft dynamics may be represented by
+
+\begin{equation}
+    I_{\mathrm{eq}}\dot{\omega}
+    =
+    \tau_m
+    -
+    \tau_g
+    -
+    \tau_{\mathrm{loss}},
+\end{equation}
+
+where $I_{\mathrm{eq}}$ is the equivalent rotational inertia.
+
+If multiple rotating components are rigidly coupled, their equivalent
+moment of inertia referred to the same shaft can be approximated by
+
+\begin{equation}
+    I_{\mathrm{eq}}
+    =
+    \sum_j I_j
+\end{equation}
+
+for direct coupling.
+
+For systems involving gears or other transmission ratios, the
+individual inertias must instead be referred to a common shaft using
+the appropriate kinematic transformation.
+
+\subsection{Dissipative Effects}
+
+A first-order representation of rotational friction may be expressed
+as
+
+\begin{equation}
+    \tau_{\mathrm{loss}}
+    =
+    b\omega,
+\end{equation}
+
+where $b$ is a viscous friction coefficient.
+
+A more complete model may include Coulomb friction:
+
+\begin{equation}
+    \tau_{\mathrm{loss}}
+    =
+    b\omega
+    +
+    \tau_c\,\operatorname{sgn}(\omega),
+\end{equation}
+
+where $\tau_c$ is the Coulomb-friction torque.
+
+Aerodynamic losses may also be approximated by
+
+\begin{equation}
+    \tau_{\mathrm{aero}}
+    =
+    k_a\omega^2\operatorname{sgn}(\omega),
+\end{equation}
+
+where $k_a$ is an aerodynamic-loss coefficient.
+
+The appropriate loss model will be determined experimentally or from
+validated engineering estimates where experimental data are not yet
+available.
+
+\subsection{Lagrangian Formulation}
+
+For a generalized mechanical system, the equations of motion can be
+formulated using the Lagrangian
+
+\begin{equation}
+    \mathcal{L}
+    =
+    T-U,
+\end{equation}
+
+where $T$ is the total kinetic energy and $U$ is the total potential
+energy.
+
+For each generalized coordinate $q_j$, the Euler--Lagrange equation is
+
+\begin{equation}
+    \frac{d}{dt}
+    \left(
+        \frac{\partial \mathcal{L}}
+        {\partial \dot{q}_j}
+    \right)
+    -
+    \frac{\partial \mathcal{L}}
+    {\partial q_j}
+    =
+    Q_j,
+\end{equation}
+
+where $Q_j$ represents non-conservative generalized forces.
+
+This formulation provides a systematic method for deriving the
+equations of motion when the machine contains several coupled
+degrees of freedom.
+
+\subsection{State-Space Form}
+
+For numerical simulation, the mechanical and electrical equations can
+be expressed in state-space form:
+
+\begin{equation}
+    \dot{\mathbf{x}}
+    =
+    \mathbf{f}(\mathbf{x},\mathbf{u},\mathbf{p},t),
+\end{equation}
+
+with
+
+\begin{equation}
+    \mathbf{y}
+    =
+    \mathbf{h}(\mathbf{x},\mathbf{u},\mathbf{p},t),
+\end{equation}
+
+where $\mathbf{x}$ is the state vector,
+$\mathbf{u}$ is the external input vector,
+$\mathbf{p}$ is the vector of physical parameters, and
+$\mathbf{y}$ is the vector of measured or calculated outputs.
+
+A representative state vector is
+
+\begin{equation}
+    \mathbf{x}
+    =
+    \begin{bmatrix}
+        \mathbf{q} &
+        \dot{\mathbf{q}} &
+        \boldsymbol{\omega} &
+        \mathbf{i}
+    \end{bmatrix}^{T}.
+\end{equation}
+
+This formulation will allow the model to be integrated numerically in
+the simulation stage of the research.
+
+\subsection{Energy-Balance Constraint}
+
+A fundamental constraint of the model is conservation of energy.
+
+For a complete closed system, the total energy balance can be written
+as
+
+\begin{equation}
+    E_{\mathrm{initial}}
+    +
+    E_{\mathrm{external,in}}
+    =
+    E_{\mathrm{final}}
+    +
+    E_{\mathrm{external,out}}
+    +
+    E_{\mathrm{dissipated}}.
+\end{equation}
+
+For a cyclic operation in which the machine returns to the same
+mechanical state,
+
+\begin{equation}
+    \Delta E_{\mathrm{stored}} = 0.
+\end{equation}
+
+Consequently, the net energy available for external output over a
+complete cycle must be accounted for by the external energy supplied
+to the system, less all losses.
+
+This condition is essential for evaluating whether an apparent
+mechanical or electrical surplus represents a genuine net energy gain
+or merely a temporary release of previously stored energy.
+
+\subsection{Model Verification Requirements}
+
+Before the model can be used to support physical conclusions, the
+following quantities must be independently verified:
+
+\begin{itemize}
+    \item masses and mass distributions;
+    \item moments of inertia;
+    \item geometric dimensions;
+    \item gravitational force contributions;
+    \item friction and mechanical losses;
+    \item motor electrical input;
+    \item generator electrical output;
+    \item shaft torque;
+    \item angular velocity;
+    \item transient and steady-state energy balances.
+\end{itemize}
+
+The mathematical model developed in this chapter therefore provides a
+framework rather than a presupposed result. Subsequent chapters will
+specialize these equations to the gravitational, rotational,
+flywheel, motor-generator, and complete machine subsystems.

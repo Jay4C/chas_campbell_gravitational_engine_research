@@ -1,0 +1,638 @@
+\section{Gravitational Dynamics}
+
+This chapter develops the gravitational dynamics required to analyse the
+Chas Campbell Gravitational Engine. The objective is to determine how
+gravitational forces and gravitational potential energy evolve during
+the motion of the mechanical system.
+
+The analysis treats gravity as an external conservative field. Any
+mechanical energy obtained from a descending mass is therefore accounted
+for by the corresponding decrease in gravitational potential energy.
+
+\subsection{Gravitational Field}
+
+Near the surface of the Earth, the gravitational acceleration can be
+approximated as uniform:
+
+\begin{equation}
+    \mathbf{g} = -g\,\mathbf{e}_z,
+\end{equation}
+
+where $g$ is the local gravitational acceleration and
+$\mathbf{e}_z$ is the upward unit vector.
+
+For the theoretical model, the standard value
+
+\begin{equation}
+    g \approx \SI{9.81}{\meter\per\second\squared}
+\end{equation}
+
+may be used unless a more precise local value is required.
+
+The gravitational force acting on a mass $m$ is
+
+\begin{equation}
+    \mathbf{F}_g = m\mathbf{g}.
+\end{equation}
+
+Its magnitude is therefore
+
+\begin{equation}
+    F_g = mg.
+\end{equation}
+
+\subsection{Gravitational Potential Energy}
+
+The gravitational potential energy of a point mass at height $h$ is
+
+\begin{equation}
+    U_g = mgh,
+\end{equation}
+
+where the reference level for $h$ may be chosen arbitrarily.
+
+Only differences in gravitational potential energy have physical
+significance. Between two positions $h_1$ and $h_2$, the change is
+
+\begin{equation}
+    \Delta U_g
+    =
+    mg(h_2-h_1).
+\end{equation}
+
+For a descending mass with $h_2<h_1$,
+
+\begin{equation}
+    \Delta U_g < 0.
+\end{equation}
+
+The corresponding positive energy released by the gravitational field
+is
+
+\begin{equation}
+    E_{\mathrm{released}}
+    =
+    mg(h_1-h_2).
+\end{equation}
+
+This energy must be included in the complete energy balance of the
+machine.
+
+\subsection{Multiple Gravitational Masses}
+
+If the mechanism contains several masses, the total gravitational
+potential energy is
+
+\begin{equation}
+    U_g
+    =
+    \sum_{i=1}^{N} m_i g h_i.
+\end{equation}
+
+The corresponding variation is
+
+\begin{equation}
+    \Delta U_g
+    =
+    g\sum_{i=1}^{N}m_i\Delta h_i.
+\end{equation}
+
+The net gravitational contribution depends on the complete motion of
+all masses rather than on the motion of an individual component.
+
+This distinction is important for a cyclic mechanism because one mass
+may descend while another mass rises. The energy required to restore
+the complete system to its initial configuration must be included.
+
+\subsection{Gravitational Force from Potential Energy}
+
+The generalized gravitational force associated with a coordinate $q$
+can be obtained from the potential energy:
+
+\begin{equation}
+    Q_g
+    =
+    -\frac{\partial U_g}{\partial q}.
+\end{equation}
+
+For a single vertical coordinate $h$,
+
+\begin{equation}
+    Q_g
+    =
+    -\frac{\partial (mgh)}{\partial h}
+    =
+    -mg.
+\end{equation}
+
+The negative sign indicates that gravity acts in the direction of
+decreasing height when the positive coordinate direction is upward.
+
+\subsection{Gravitational Torque}
+
+When a gravitational force acts at a distance from a rotational axis,
+it can generate a torque.
+
+For a position vector $\mathbf{r}$ relative to the axis of rotation,
+
+\begin{equation}
+    \boldsymbol{\tau}_g
+    =
+    \mathbf{r}\times\mathbf{F}_g.
+\end{equation}
+
+Its magnitude is
+
+\begin{equation}
+    \tau_g
+    =
+    rF_g\sin\phi,
+\end{equation}
+
+where $\phi$ is the angle between the position vector and the
+gravitational force.
+
+Substituting $F_g=mg$ gives
+
+\begin{equation}
+    \tau_g
+    =
+    mgr\sin\phi.
+\end{equation}
+
+The sign of the torque depends on the chosen positive direction of
+rotation.
+
+\subsection{Angular Representation}
+
+For a mass attached to a rotating mechanism, its vertical position may
+be expressed as a function of the angular coordinate $\theta$:
+
+\begin{equation}
+    h=h(\theta).
+\end{equation}
+
+The gravitational potential energy then becomes
+
+\begin{equation}
+    U_g(\theta)
+    =
+    mgh(\theta).
+\end{equation}
+
+The gravitational torque can consequently be obtained directly from
+the potential:
+
+\begin{equation}
+    \tau_g(\theta)
+    =
+    -\frac{dU_g}{d\theta}.
+\end{equation}
+
+Therefore,
+
+\begin{equation}
+    \tau_g(\theta)
+    =
+    -mg\frac{dh}{d\theta}.
+\end{equation}
+
+This equation is particularly useful for analysing mechanisms in which
+the effective lever arm varies continuously with angular position.
+
+\subsection{Power Associated with Gravity}
+
+The instantaneous mechanical power delivered by gravity to a moving
+mass is
+
+\begin{equation}
+    P_g
+    =
+    \mathbf{F}_g\cdot\mathbf{v}.
+\end{equation}
+
+For vertical motion,
+
+\begin{equation}
+    P_g
+    =
+    -mg\dot{h},
+\end{equation}
+
+when upward displacement is defined as positive.
+
+For a descending mass, $\dot{h}<0$, and therefore
+
+\begin{equation}
+    P_g>0.
+\end{equation}
+
+The gravitational power is also related to potential energy by
+
+\begin{equation}
+    P_g
+    =
+    -\frac{dU_g}{dt}.
+\end{equation}
+
+This identity provides a direct connection between the force-based and
+energy-based descriptions of gravitational dynamics.
+
+\subsection{Gravitational Work}
+
+The work performed by gravity between two positions is
+
+\begin{equation}
+    W_g
+    =
+    \int_{\mathbf{r}_1}^{\mathbf{r}_2}
+    \mathbf{F}_g\cdot d\mathbf{r}.
+\end{equation}
+
+For a uniform gravitational field,
+
+\begin{equation}
+    W_g
+    =
+    mg(h_1-h_2).
+\end{equation}
+
+The work performed by gravity is therefore equal to the decrease in
+gravitational potential energy:
+
+\begin{equation}
+    W_g
+    =
+    -\Delta U_g.
+\end{equation}
+
+Because gravity is conservative, the work performed between two fixed
+positions is independent of the path followed.
+
+\subsection{Cyclic Gravitational Motion}
+
+A central aspect of the proposed machine is the possibility of
+repeated cyclic motion.
+
+Consider a complete cycle in which every gravitational mass returns to
+its initial height. For each mass,
+
+\begin{equation}
+    h_i(T)=h_i(0).
+\end{equation}
+
+Consequently,
+
+\begin{equation}
+    \Delta U_g
+    =
+    U_g(T)-U_g(0)
+    =
+    0.
+\end{equation}
+
+The net work performed by gravity over the complete closed cycle is
+therefore
+
+\begin{equation}
+    W_{g,\mathrm{cycle}}=0.
+\end{equation}
+
+This does not imply that gravity performs no work during the cycle.
+Gravity may perform positive work during one portion of the motion and
+negative work during another portion. The net contribution over a
+closed conservative cycle is zero when the system returns to its
+initial configuration.
+
+\subsection{Mass Redistribution}
+
+If the mechanism redistributes masses during operation, the
+gravitational potential energy must be calculated from the instantaneous
+positions of all masses.
+
+For $N$ masses,
+
+\begin{equation}
+    U_g(t)
+    =
+    \sum_{i=1}^{N}m_i g h_i(t).
+\end{equation}
+
+The instantaneous gravitational power is then
+
+\begin{equation}
+    P_g(t)
+    =
+    -g\sum_{i=1}^{N}m_i\dot{h}_i(t).
+\end{equation}
+
+The total gravitational work over a time interval $[t_1,t_2]$ is
+
+\begin{equation}
+    W_g
+    =
+    \int_{t_1}^{t_2}P_g(t)\,dt.
+\end{equation}
+
+Equivalently,
+
+\begin{equation}
+    W_g
+    =
+    U_g(t_1)-U_g(t_2).
+\end{equation}
+
+This formulation prevents the gravitational contribution from being
+evaluated solely from one component of the mechanism.
+
+\subsection{Constraints and Kinematic Relations}
+
+The positions of gravitational masses may not be independent. Mechanical
+linkages, gears, belts, chains, or rigid connections can impose
+kinematic constraints of the general form
+
+\begin{equation}
+    \mathbf{C}(\mathbf{q},t)=\mathbf{0}.
+\end{equation}
+
+For a simple linkage,
+
+\begin{equation}
+    h_i=h_i(\theta),
+\end{equation}
+
+and therefore
+
+\begin{equation}
+    \dot{h}_i
+    =
+    \frac{dh_i}{d\theta}\dot{\theta}.
+\end{equation}
+
+The gravitational power can then be expressed as
+
+\begin{equation}
+    P_g
+    =
+    -mg
+    \frac{dh}{d\theta}
+    \omega.
+\end{equation}
+
+Since
+
+\begin{equation}
+    P=\tau\omega,
+\end{equation}
+
+the corresponding gravitational torque is
+
+\begin{equation}
+    \tau_g
+    =
+    -mg\frac{dh}{d\theta}.
+\end{equation}
+
+\subsection{Equilibrium Conditions}
+
+A static equilibrium occurs when the net generalized force is zero:
+
+\begin{equation}
+    Q_{\mathrm{net}}=0.
+\end{equation}
+
+For a single generalized coordinate,
+
+\begin{equation}
+    Q_g+Q_{\mathrm{other}}=0.
+\end{equation}
+
+In terms of potential energy, equilibrium positions satisfy
+
+\begin{equation}
+    \frac{dU}{dq}=0.
+\end{equation}
+
+The stability of an equilibrium can be investigated through the second
+derivative:
+
+\begin{equation}
+    \frac{d^2U}{dq^2}>0
+\end{equation}
+
+for a local minimum of potential energy.
+
+This analysis may be used to identify stable and unstable operating
+positions of the gravitational mechanism.
+
+\subsection{Gravitational Dynamics with Rotational Inertia}
+
+When gravitational torque drives a rotating component with moment of
+inertia $I$, the equation of motion may be written as
+
+\begin{equation}
+    I\dot{\omega}
+    =
+    \tau_g(\theta)
+    -
+    \tau_{\mathrm{res}}(\omega,\theta).
+\end{equation}
+
+Using the gravitational torque derived above,
+
+\begin{equation}
+    I\dot{\omega}
+    =
+    -mg\frac{dh}{d\theta}
+    -
+    \tau_{\mathrm{res}}.
+\end{equation}
+
+The angular velocity is related to the angular coordinate by
+
+\begin{equation}
+    \dot{\theta}=\omega.
+\end{equation}
+
+The complete system can therefore be represented by the first-order
+state equations
+
+\begin{equation}
+    \dot{\theta}=\omega,
+\end{equation}
+
+\begin{equation}
+    \dot{\omega}
+    =
+    \frac{1}{I}
+    \left[
+        -mg\frac{dh}{d\theta}
+        -
+        \tau_{\mathrm{res}}
+    \right].
+\end{equation}
+
+These equations provide a basic computational model for numerical
+integration.
+
+\subsection{Energy Consistency}
+
+The gravitational dynamics must satisfy the mechanical energy balance.
+
+For an ideal system without losses,
+
+\begin{equation}
+    T+U_g=\mathrm{constant}.
+\end{equation}
+
+Therefore,
+
+\begin{equation}
+    \frac{dT}{dt}
+    +
+    \frac{dU_g}{dt}
+    =
+    0.
+\end{equation}
+
+For a single rotating body,
+
+\begin{equation}
+    T=\frac{1}{2}I\omega^2,
+\end{equation}
+
+so that
+
+\begin{equation}
+    I\omega\dot{\omega}
+    +
+    mg\dot{h}
+    =
+    0
+\end{equation}
+
+for an ideal conservative system.
+
+Using
+
+\begin{equation}
+    \dot{h}
+    =
+    \frac{dh}{d\theta}\omega,
+\end{equation}
+
+gives
+
+\begin{equation}
+    I\dot{\omega}
+    =
+    -mg\frac{dh}{d\theta},
+\end{equation}
+
+which is identical to the torque equation derived from the
+gravitational potential.
+
+This equivalence provides an important validation criterion for the
+numerical model.
+
+\subsection{Implications for the Proposed Engine}
+
+The gravitational subsystem can temporarily transfer energy from
+gravitational potential energy into mechanical kinetic energy. If a
+mass descends, the available energy is bounded by the corresponding
+decrease in gravitational potential energy.
+
+For a complete cycle, any gravitational potential energy extracted
+during a descent must be compared with the energy required to restore
+the masses to their initial positions.
+
+Accordingly, the relevant quantity for evaluating the proposed engine
+is not the instantaneous gravitational power but the net energy balance
+over a complete operating cycle.
+
+The ideal gravitational contribution over a closed cycle is
+
+\begin{equation}
+    W_{g,\mathrm{cycle}}=0.
+\end{equation}
+
+Any useful net output observed in a complete cyclic model must therefore
+be traceable to a corresponding external energy source, a change in
+stored energy, or an explicitly identified physical interaction not
+included in the simplified gravitational subsystem.
+
+\subsection{Numerical Implementation}
+
+For numerical simulations, the gravitational position functions
+$h_i(\mathbf{q})$ and their derivatives must be explicitly defined.
+
+At each simulation time step, the following quantities can be
+calculated:
+
+\begin{enumerate}
+    \item the instantaneous positions $h_i(t)$;
+    \item the gravitational potential energy $U_g(t)$;
+    \item the gravitational forces;
+    \item the gravitational torques;
+    \item the gravitational power;
+    \item the mechanical kinetic energy;
+    \item the total mechanical energy.
+\end{enumerate}
+
+The numerical energy balance should satisfy
+
+\begin{equation}
+    E_{\mathrm{mech}}(t)
+    =
+    E_{\mathrm{mech}}(0)
+    +
+    W_{\mathrm{external}}(t)
+    -
+    E_{\mathrm{loss}}(t).
+\end{equation}
+
+For an ideal closed gravitational subsystem,
+
+\begin{equation}
+    E_{\mathrm{mech}}(t)
+    =
+    E_{\mathrm{mech}}(0).
+\end{equation}
+
+Any significant numerical deviation from this relation must be
+investigated before physical conclusions are drawn.
+
+\subsection{Summary}
+
+The gravitational dynamics developed in this chapter establish the
+relationship between mass position, gravitational potential energy,
+force, torque, work, and mechanical power.
+
+The principal relations are
+
+\begin{equation}
+    U_g=\sum_i m_i g h_i,
+\end{equation}
+
+\begin{equation}
+    \mathbf{F}_g=m\mathbf{g},
+\end{equation}
+
+\begin{equation}
+    \tau_g
+    =
+    -\frac{dU_g}{d\theta},
+\end{equation}
+
+and
+
+\begin{equation}
+    P_g
+    =
+    -\frac{dU_g}{dt}.
+\end{equation}
+
+These equations form the gravitational component of the complete
+machine model developed in the following chapters. The next stage is
+to combine the gravitational subsystem with the rotational dynamics,
+flywheel, motor-generator, and machine-level models.

@@ -1,0 +1,377 @@
+\section{Flywheel Model}
+
+The flywheel is modelled as a rotating energy-storage element within the
+proposed gravitational engine. Its primary function in the theoretical
+model is to store and release rotational kinetic energy while maintaining
+a defined angular state.
+
+\subsection{Flywheel Geometry}
+
+For a rigid flywheel rotating about a fixed axis, the moment of inertia is
+
+\begin{equation}
+I_f = \int r^2 \, dm.
+\end{equation}
+
+For an ideal thin ring of mass $M_f$ and radius $R_f$,
+
+\begin{equation}
+I_f = M_f R_f^2.
+\end{equation}
+
+For a uniform solid disk,
+
+\begin{equation}
+I_f = \frac{1}{2}M_f R_f^2.
+\end{equation}
+
+The actual value of $I_f$ must be determined from the geometry and mass
+distribution of the physical flywheel.
+
+\subsection{Angular State}
+
+The angular position of the flywheel is denoted by $\theta_f(t)$.
+Its angular velocity is
+
+\begin{equation}
+\omega_f(t)
+=
+\frac{d\theta_f}{dt},
+\end{equation}
+
+and its angular acceleration is
+
+\begin{equation}
+\alpha_f(t)
+=
+\frac{d\omega_f}{dt}.
+\end{equation}
+
+For a flywheel with constant moment of inertia, the rotational equation
+of motion is
+
+\begin{equation}
+I_f \frac{d\omega_f}{dt}
+=
+\tau_f,
+\end{equation}
+
+where $\tau_f$ represents the net torque applied to the flywheel.
+
+\subsection{Stored Rotational Energy}
+
+The rotational kinetic energy stored in the flywheel is
+
+\begin{equation}
+E_f
+=
+\frac{1}{2}I_f\omega_f^2.
+\end{equation}
+
+This equation is fundamental to the flywheel model because it establishes
+the maximum amount of mechanical energy that can be temporarily stored
+for a given moment of inertia and angular velocity.
+
+The change in stored energy between two angular velocities is
+
+\begin{equation}
+\Delta E_f
+=
+\frac{1}{2}I_f
+\left(
+\omega_{f,2}^2-\omega_{f,1}^2
+\right).
+\end{equation}
+
+An increase in flywheel speed therefore corresponds to an increase in
+stored mechanical energy, while a decrease in speed releases previously
+stored energy.
+
+\subsection{Flywheel Torque}
+
+The torque required to accelerate the flywheel is
+
+\begin{equation}
+\tau_f
+=
+I_f\alpha_f.
+\end{equation}
+
+Using
+
+\begin{equation}
+\alpha_f
+=
+\frac{d\omega_f}{dt},
+\end{equation}
+
+the equation becomes
+
+\begin{equation}
+\tau_f
+=
+I_f\frac{d\omega_f}{dt}.
+\end{equation}
+
+The mechanical power transferred to or from the flywheel is
+
+\begin{equation}
+P_f
+=
+\tau_f\omega_f.
+\end{equation}
+
+Consequently,
+
+\begin{equation}
+P_f
+=
+I_f\omega_f
+\frac{d\omega_f}{dt}.
+\end{equation}
+
+This is equivalent to the time derivative of the rotational kinetic
+energy:
+
+\begin{equation}
+P_f
+=
+\frac{dE_f}{dt}.
+\end{equation}
+
+\subsection{Flywheel Acceleration and Deceleration}
+
+During an acceleration phase, the flywheel receives positive mechanical
+power and its stored kinetic energy increases:
+
+\begin{equation}
+\frac{dE_f}{dt} > 0.
+\end{equation}
+
+During a deceleration phase,
+
+\begin{equation}
+\frac{dE_f}{dt} < 0,
+\end{equation}
+
+and stored rotational energy is transferred to another component of the
+system.
+
+The energy released during deceleration from $\omega_{\mathrm{high}}$ to
+$\omega_{\mathrm{low}}$ is
+
+\begin{equation}
+E_{\mathrm{released}}
+=
+\frac{1}{2}I_f
+\left(
+\omega_{\mathrm{high}}^2
+-
+\omega_{\mathrm{low}}^2
+\right).
+\end{equation}
+
+This quantity represents an energy transfer from the flywheel rather
+than a new source of energy.
+
+\subsection{Mechanical Losses}
+
+A realistic flywheel model must include mechanical losses. A simple
+viscous-loss model is
+
+\begin{equation}
+\tau_{\mathrm{loss}}
+=
+c_f\omega_f,
+\end{equation}
+
+where $c_f$ is an effective rotational damping coefficient.
+
+The corresponding power loss is
+
+\begin{equation}
+P_{\mathrm{loss}}
+=
+\tau_{\mathrm{loss}}\omega_f
+=
+c_f\omega_f^2.
+\end{equation}
+
+A model including Coulomb friction may additionally be written as
+
+\begin{equation}
+\tau_{\mathrm{loss}}
+=
+c_f\omega_f
++
+\tau_c\operatorname{sgn}(\omega_f),
+\end{equation}
+
+where $\tau_c$ is the Coulomb friction torque.
+
+The choice of loss model can be refined when experimental data become
+available.
+
+\subsection{Complete Flywheel Dynamic Equation}
+
+When the flywheel is coupled to several mechanical elements, its net
+torque can be expressed as
+
+\begin{equation}
+\tau_{\mathrm{net},f}
+=
+\tau_{\mathrm{input},f}
+-
+\tau_{\mathrm{output},f}
+-
+\tau_{\mathrm{loss},f}.
+\end{equation}
+
+The corresponding equation of motion is
+
+\begin{equation}
+I_f
+\frac{d\omega_f}{dt}
+=
+\tau_{\mathrm{input},f}
+-
+\tau_{\mathrm{output},f}
+-
+\tau_{\mathrm{loss},f}.
+\end{equation}
+
+This equation provides the principal state equation for the flywheel in
+the numerical model.
+
+\subsection{Energy Balance}
+
+The flywheel does not create mechanical energy. It acts as an energy
+storage component.
+
+For an interval $[t_1,t_2]$, the energy balance can be expressed as
+
+\begin{equation}
+E_f(t_2)-E_f(t_1)
+=
+\int_{t_1}^{t_2}
+P_{\mathrm{input},f}\,dt
+-
+\int_{t_1}^{t_2}
+P_{\mathrm{output},f}\,dt
+-
+\int_{t_1}^{t_2}
+P_{\mathrm{loss},f}\,dt.
+\end{equation}
+
+This relationship is an important validation condition for the
+simulation model.
+
+In particular, if the flywheel returns to its initial angular velocity
+after a complete operating cycle,
+
+\begin{equation}
+E_f(T)=E_f(0),
+\end{equation}
+
+then the net change in stored flywheel energy over that cycle is zero:
+
+\begin{equation}
+\Delta E_{f,\mathrm{cycle}}=0.
+\end{equation}
+
+The flywheel can therefore redistribute energy within a cycle, but it
+cannot provide a persistent net energy surplus without an external
+energy input.
+
+\subsection{Periodic Operation}
+
+For a periodic operating regime with period $T$, the flywheel state is
+expected to satisfy
+
+\begin{equation}
+\omega_f(t+T)=\omega_f(t)
+\end{equation}
+
+when the system has reached periodic steady state.
+
+The corresponding cycle-integrated energy balance is
+
+\begin{equation}
+\int_0^T
+P_{\mathrm{input},f}\,dt
+=
+\int_0^T
+P_{\mathrm{output},f}\,dt
++
+\int_0^T
+P_{\mathrm{loss},f}\,dt.
+\end{equation}
+
+This condition provides a useful diagnostic for the numerical
+simulations developed later in the research.
+
+\subsection{Flywheel as an Energy Buffer}
+
+The flywheel can nevertheless play an important engineering role in the
+proposed system.
+
+Because the instantaneous mechanical power associated with the
+gravitational and electromechanical subsystems may vary with time, the
+flywheel can act as a buffer between periods of energy input and periods
+of energy extraction.
+
+The flywheel can therefore:
+
+\begin{itemize}
+    \item absorb temporary mechanical power,
+    \item release previously stored mechanical energy,
+    \item reduce short-term angular velocity variations,
+    \item smooth transient torque variations,
+    \item provide a well-defined rotational state for the
+          motor-generator subsystem.
+\end{itemize}
+
+These functions are compatible with conventional mechanical energy
+storage and do not imply net energy generation.
+
+\subsection{Model Parameters}
+
+The numerical implementation of the flywheel model requires at least the
+following parameters:
+
+\begin{equation}
+\mathcal{P}_f
+=
+\left\{
+M_f,\,
+R_f,\,
+I_f,\,
+c_f,\,
+\tau_c,\,
+\omega_{f,0}
+\right\}.
+\end{equation}
+
+Here $M_f$ is the flywheel mass, $R_f$ is a characteristic radius,
+$I_f$ is the moment of inertia, $c_f$ is the viscous damping coefficient,
+$\tau_c$ is the Coulomb friction torque, and $\omega_{f,0}$ is the
+initial angular velocity.
+
+When sufficient geometric information is available, $I_f$ should be
+calculated directly from the physical mass distribution rather than
+treated as an independent fitted parameter.
+
+\subsection{Role in the Overall Machine Model}
+
+The flywheel model provides the mechanical energy-storage component
+required for coupling the rotational dynamics to the motor-generator and
+gravitational subsystems.
+
+In the complete machine model, the flywheel state variables will be
+combined with the angular positions and velocities of the other rotating
+components.
+
+The resulting coupled system will allow the research to evaluate
+transient behaviour, energy transfer, mechanical losses, and periodic
+steady-state operation while maintaining an explicit distinction between
+stored energy and externally supplied energy.

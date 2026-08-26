@@ -1,0 +1,322 @@
+\section{Rotational Dynamics}
+
+The rotational dynamics of the proposed gravitational engine are described
+using classical rigid-body mechanics. This section establishes the
+relationship between applied torque, angular acceleration, rotational
+kinetic energy, and angular momentum.
+
+\subsection{Angular Position and Angular Velocity}
+
+The rotational state of a rigid body is described by its angular position
+$\theta(t)$. The angular velocity is defined as
+
+\begin{equation}
+\omega(t) = \frac{d\theta}{dt}.
+\end{equation}
+
+The angular acceleration is therefore
+
+\begin{equation}
+\alpha(t) = \frac{d\omega}{dt}
+          = \frac{d^2\theta}{dt^2}.
+\end{equation}
+
+These quantities provide the fundamental kinematic variables used to
+describe the rotating components of the machine.
+
+\subsection{Moment of Inertia}
+
+For a rigid body rotating about a fixed axis, the moment of inertia is
+
+\begin{equation}
+I = \int r^2 \, dm,
+\end{equation}
+
+where $r$ is the perpendicular distance between an elementary mass
+$dm$ and the axis of rotation.
+
+For a system composed of several rotating components, the total moment
+of inertia can be expressed as
+
+\begin{equation}
+I_{\mathrm{tot}} = \sum_i I_i.
+\end{equation}
+
+If individual components rotate at different angular velocities, their
+kinetic energies must instead be considered separately.
+
+\subsection{Rotational Equation of Motion}
+
+The fundamental equation governing rotational motion is
+
+\begin{equation}
+\sum \tau = I\alpha,
+\end{equation}
+
+where $\tau$ represents the applied torque.
+
+For the gravitational engine model, the net torque can be decomposed into
+the contributions of gravitational, motor, generator, frictional, and
+other mechanical torques:
+
+\begin{equation}
+\tau_{\mathrm{net}}
+=
+\tau_{\mathrm{grav}}
++
+\tau_{\mathrm{motor}}
+-
+\tau_{\mathrm{generator}}
+-
+\tau_{\mathrm{friction}}
++
+\tau_{\mathrm{other}}.
+\end{equation}
+
+Consequently,
+
+\begin{equation}
+I_{\mathrm{tot}}\alpha
+=
+\tau_{\mathrm{net}}.
+\end{equation}
+
+This equation provides the basic rotational dynamic equation used by the
+subsequent machine model.
+
+\subsection{Gravitational Torque}
+
+When a mass $m$ is subjected to gravity, the gravitational force is
+
+\begin{equation}
+F_g = mg,
+\end{equation}
+
+where $g$ denotes the local gravitational acceleration.
+
+If the position of the mass relative to the rotational axis is described
+by a vector $\mathbf{r}$, the gravitational torque is
+
+\begin{equation}
+\boldsymbol{\tau}_{\mathrm{grav}}
+=
+\mathbf{r} \times m\mathbf{g}.
+\end{equation}
+
+For planar motion, the corresponding scalar torque may be written as
+
+\begin{equation}
+\tau_{\mathrm{grav}}
+=
+mgr\sin(\theta),
+\end{equation}
+
+with the sign determined by the chosen angular convention.
+
+The gravitational torque is therefore dependent on both the geometry of
+the mechanism and its instantaneous angular position.
+
+\subsection{Rotational Kinetic Energy}
+
+The kinetic energy associated with a rotating rigid body is
+
+\begin{equation}
+E_{\mathrm{rot}}
+=
+\frac{1}{2}I\omega^2.
+\end{equation}
+
+For multiple rotating bodies,
+
+\begin{equation}
+E_{\mathrm{rot,tot}}
+=
+\sum_i \frac{1}{2}I_i\omega_i^2.
+\end{equation}
+
+This quantity is important when analysing energy storage in rotating
+components such as flywheels.
+
+The time derivative of rotational kinetic energy is related to mechanical
+power:
+
+\begin{equation}
+P_{\mathrm{rot}}
+=
+\frac{dE_{\mathrm{rot}}}{dt}.
+\end{equation}
+
+Using the rotational equation of motion,
+
+\begin{equation}
+P_{\mathrm{rot}}
+=
+\tau\omega.
+\end{equation}
+
+This relationship provides a direct connection between torque,
+angular velocity, and mechanical power.
+
+\subsection{Angular Momentum}
+
+The angular momentum of a rigid body rotating about a fixed axis is
+
+\begin{equation}
+L = I\omega.
+\end{equation}
+
+The corresponding dynamic equation is
+
+\begin{equation}
+\tau_{\mathrm{net}}
+=
+\frac{dL}{dt}.
+\end{equation}
+
+For constant moment of inertia,
+
+\begin{equation}
+\tau_{\mathrm{net}}
+=
+I\frac{d\omega}{dt}.
+\end{equation}
+
+If the moment of inertia varies with time, the more general expression is
+
+\begin{equation}
+\tau_{\mathrm{net}}
+=
+I\frac{d\omega}{dt}
++
+\omega\frac{dI}{dt}.
+\end{equation}
+
+The latter formulation may become relevant if the proposed mechanism
+involves changes in mass distribution during operation.
+
+\subsection{Mechanical Losses}
+
+A realistic model must account for mechanical losses. A first-order
+representation of viscous rotational losses is
+
+\begin{equation}
+\tau_{\mathrm{friction}}
+=
+c\omega,
+\end{equation}
+
+where $c$ is an effective viscous damping coefficient.
+
+A more general model may include Coulomb friction:
+
+\begin{equation}
+\tau_{\mathrm{friction}}
+=
+c\omega
++
+\tau_c\,\operatorname{sgn}(\omega),
+\end{equation}
+
+where $\tau_c$ represents the Coulomb friction torque.
+
+The inclusion of these terms is necessary when comparing an ideal
+theoretical model with a physically realizable machine.
+
+\subsection{Rotational Power Balance}
+
+The instantaneous mechanical power associated with a torque is
+
+\begin{equation}
+P = \tau\omega.
+\end{equation}
+
+Accordingly, the rotational power balance can be expressed in the form
+
+\begin{equation}
+P_{\mathrm{net}}
+=
+P_{\mathrm{grav}}
++
+P_{\mathrm{motor}}
+-
+P_{\mathrm{generator}}
+-
+P_{\mathrm{loss}},
+\end{equation}
+
+where each term represents the instantaneous mechanical power associated
+with the corresponding torque.
+
+The change in stored rotational energy is then
+
+\begin{equation}
+\frac{dE_{\mathrm{rot}}}{dt}
+=
+P_{\mathrm{net}}.
+\end{equation}
+
+This equation is particularly important for evaluating whether an
+apparent increase in mechanical output corresponds to a genuine external
+energy input or merely to a temporary release of previously stored
+energy.
+
+\subsection{Periodic Operation}
+
+If the gravitational engine operates periodically, the rotational state
+must be examined over a complete cycle rather than at a single instant.
+
+For a periodic steady state with period $T$, the angular velocity must
+satisfy
+
+\begin{equation}
+\omega(t+T)=\omega(t).
+\end{equation}
+
+Likewise, the mechanical state of the complete system must return to its
+initial state after one complete cycle, subject to any explicitly defined
+external energy or mass exchanges.
+
+The net mechanical work performed over one cycle is
+
+\begin{equation}
+W_{\mathrm{cycle}}
+=
+\int_0^T
+\tau_{\mathrm{net}}(t)\,
+\omega(t)\,dt.
+\end{equation}
+
+Since
+
+\begin{equation}
+P(t)=\tau(t)\omega(t),
+\end{equation}
+
+the cycle work may equivalently be written as
+
+\begin{equation}
+W_{\mathrm{cycle}}
+=
+\int_0^T P(t)\,dt.
+\end{equation}
+
+This cycle-integrated formulation will be used later to distinguish
+transient energy storage from sustained mechanical energy production.
+
+\subsection{Role in the Overall Model}
+
+The rotational dynamics developed in this section form the mechanical
+core of the proposed system model. They provide the equations required
+to connect gravitational forces, rotating masses, flywheel behaviour,
+motor-generator interaction, and mechanical losses.
+
+The model does not assume that gravitational torque constitutes a
+continuous source of net energy. Instead, the gravitational interaction
+is treated as a conservative mechanical interaction unless an explicitly
+defined external energy or mass input is introduced.
+
+Consequently, the complete system must satisfy an energy balance over
+each operating cycle. This condition will be used in the subsequent
+sections to evaluate the proposed machine quantitatively and to identify
+whether any predicted mechanical output can be attributed to an external
+energy source, stored energy, or modelling assumptions.

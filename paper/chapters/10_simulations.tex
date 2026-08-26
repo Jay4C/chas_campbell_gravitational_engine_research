@@ -1,0 +1,716 @@
+\section{Simulations}
+
+This chapter defines the numerical simulation methodology used to
+investigate the mathematical model of the Chas Campbell Gravitational
+Engine.
+
+The purpose of the simulations is not to assume that the proposed
+machine produces net energy, but to determine its predicted mechanical
+and electrical behaviour from explicitly defined equations,
+parameters, and initial conditions.
+
+\subsection{Simulation Objectives}
+
+The numerical simulations have four principal objectives:
+
+\begin{itemize}
+    \item evaluate the time evolution of the mechanical system;
+    \item determine the instantaneous gravitational and rotational
+    torques;
+    \item quantify the transfer and storage of mechanical energy;
+    \item evaluate the electrical power exchanged by the motor-generator
+    subsystem.
+\end{itemize}
+
+A secondary objective is to identify operating conditions under which
+the mathematical model becomes unstable, inefficient, or physically
+inconsistent.
+
+\subsection{Numerical State Vector}
+
+The minimum mechanical state vector is defined as
+
+\begin{equation}
+\mathbf{x}(t)
+=
+\begin{bmatrix}
+\mathbf{q}(t)\\
+\dot{\mathbf{q}}(t)
+\end{bmatrix},
+\end{equation}
+
+where $\mathbf{q}$ represents the generalized coordinates of the
+machine.
+
+For the simplified single-axis model,
+
+\begin{equation}
+\mathbf{x}(t)
+=
+\begin{bmatrix}
+\theta(t)\\
+\omega(t)
+\end{bmatrix}.
+\end{equation}
+
+The corresponding first-order system is
+
+\begin{equation}
+\dot{\theta}
+=
+\omega,
+\end{equation}
+
+and
+
+\begin{equation}
+\dot{\omega}
+=
+\frac{
+\tau_{\mathrm{motor}}
++
+\tau_{\mathrm{grav}}
+-
+\tau_{\mathrm{gen}}
+-
+\tau_{\mathrm{loss}}
+}{
+I_{\mathrm{eq}}
+}.
+\end{equation}
+
+This representation is directly suitable for numerical integration.
+
+\subsection{Initial Conditions}
+
+The simulation requires an explicitly defined initial state.
+
+The initial angular position is
+
+\begin{equation}
+\theta(0)=\theta_0,
+\end{equation}
+
+and the initial angular velocity is
+
+\begin{equation}
+\omega(0)=\omega_0.
+\end{equation}
+
+If additional mechanical coordinates are introduced, their initial
+positions and velocities must also be specified:
+
+\begin{equation}
+\mathbf{q}(0)=\mathbf{q}_0,
+\qquad
+\dot{\mathbf{q}}(0)=\dot{\mathbf{q}}_0.
+\end{equation}
+
+The initial conditions shall be reported with every simulation result
+because the predicted trajectory may depend strongly on the initial
+configuration.
+
+\subsection{Simulation Parameters}
+
+The numerical model is controlled by a parameter vector
+
+\begin{equation}
+\mathbf{p}
+=
+\begin{bmatrix}
+I_{\mathrm{eq}},
+m_1,\ldots,m_n,
+g,
+c,
+k_w,
+K_t,
+\eta_{\mathrm{motor}},
+\eta_{\mathrm{gen}},
+\ldots
+\end{bmatrix}^{T}.
+\end{equation}
+
+All parameters used in a simulation must be explicitly documented.
+
+Parameters shall preferably be classified into three categories:
+
+\begin{enumerate}
+    \item experimentally measured parameters;
+    \item parameters obtained from manufacturer specifications or
+    reliable references;
+    \item assumed parameters used for exploratory analysis.
+\end{enumerate}
+
+Assumed parameters must not be presented as experimentally validated
+properties of the physical machine.
+
+\subsection{Time Integration}
+
+The equations of motion are integrated over a finite simulation
+interval
+
+\begin{equation}
+0 \leq t \leq T_{\mathrm{sim}}.
+\end{equation}
+
+The integration time step is denoted by
+
+\begin{equation}
+\Delta t.
+\end{equation}
+
+For sufficiently smooth systems, a numerical integration method such
+as the fourth-order Runge--Kutta method may be used.
+
+For a general state equation
+
+\begin{equation}
+\dot{\mathbf{x}}
+=
+\mathbf{f}(\mathbf{x},t),
+\end{equation}
+
+the fourth-order Runge--Kutta method evaluates
+
+\begin{align}
+\mathbf{k}_1
+&=
+\mathbf{f}(\mathbf{x}_n,t_n),
+\\
+\mathbf{k}_2
+&=
+\mathbf{f}
+\left(
+\mathbf{x}_n+\frac{\Delta t}{2}\mathbf{k}_1,
+t_n+\frac{\Delta t}{2}
+\right),
+\\
+\mathbf{k}_3
+&=
+\mathbf{f}
+\left(
+\mathbf{x}_n+\frac{\Delta t}{2}\mathbf{k}_2,
+t_n+\frac{\Delta t}{2}
+\right),
+\\
+\mathbf{k}_4
+&=
+\mathbf{f}
+\left(
+\mathbf{x}_n+\Delta t\mathbf{k}_3,
+t_n+\Delta t
+\right).
+\end{align}
+
+The state is then updated according to
+
+\begin{equation}
+\mathbf{x}_{n+1}
+=
+\mathbf{x}_n
++
+\frac{\Delta t}{6}
+\left(
+\mathbf{k}_1
++
+2\mathbf{k}_2
++
+2\mathbf{k}_3
++
+\mathbf{k}_4
+\right).
+\end{equation}
+
+The integration method and numerical tolerances shall be recorded for
+reproducibility.
+
+\subsection{Torque Evaluation}
+
+At every simulation time step, the principal torque contributions are
+calculated independently.
+
+The gravitational torque is
+
+\begin{equation}
+\tau_{\mathrm{grav}}(t)
+=
+\tau_{\mathrm{grav}}
+\left(
+\mathbf{q}(t)
+\right).
+\end{equation}
+
+The motor torque is
+
+\begin{equation}
+\tau_{\mathrm{motor}}(t)
+=
+\tau_{\mathrm{motor}}
+\left(
+\mathbf{x}_m(t),\mathbf{u}(t)
+\right).
+\end{equation}
+
+The generator reaction torque is
+
+\begin{equation}
+\tau_{\mathrm{gen}}(t)
+=
+\tau_{\mathrm{gen}}
+\left(
+\mathbf{x}_g(t),\omega(t)
+\right).
+\end{equation}
+
+The total resisting torque is
+
+\begin{equation}
+\tau_{\mathrm{res}}
+=
+\tau_{\mathrm{gen}}
++
+\tau_{\mathrm{loss}}.
+\end{equation}
+
+The net accelerating torque is consequently
+
+\begin{equation}
+\tau_{\mathrm{net}}
+=
+\tau_{\mathrm{motor}}
++
+\tau_{\mathrm{grav}}
+-
+\tau_{\mathrm{res}}.
+\end{equation}
+
+The angular acceleration follows directly:
+
+\begin{equation}
+\alpha(t)
+=
+\frac{\tau_{\mathrm{net}}(t)}
+{I_{\mathrm{eq}}}.
+\end{equation}
+
+\subsection{Energy Calculation}
+
+The simulation shall calculate the principal energy components
+independently of the equations used to calculate acceleration.
+
+The gravitational potential energy is
+
+\begin{equation}
+E_{\mathrm{grav}}(t)
+=
+\sum_i m_i g h_i(t).
+\end{equation}
+
+The rotational kinetic energy is
+
+\begin{equation}
+E_{\mathrm{rot}}(t)
+=
+\frac{1}{2}
+I_{\mathrm{eq}}
+\omega(t)^2.
+\end{equation}
+
+For an explicitly modelled flywheel,
+
+\begin{equation}
+E_{\mathrm{fw}}(t)
+=
+\frac{1}{2}
+I_{\mathrm{fw}}
+\omega_{\mathrm{fw}}(t)^2.
+\end{equation}
+
+The total stored mechanical energy is therefore represented by
+
+\begin{equation}
+E_{\mathrm{stored}}
+=
+E_{\mathrm{grav}}
++
+E_{\mathrm{rot}}
++
+E_{\mathrm{fw}}.
+\end{equation}
+
+\subsection{Power Calculation}
+
+Instantaneous mechanical power associated with a torque is
+
+\begin{equation}
+P(t)
+=
+\tau(t)\omega(t).
+\end{equation}
+
+Consequently, the gravitational mechanical power is
+
+\begin{equation}
+P_{\mathrm{grav}}
+=
+\tau_{\mathrm{grav}}\omega.
+\end{equation}
+
+The motor mechanical input is
+
+\begin{equation}
+P_{\mathrm{motor,mech}}
+=
+\tau_{\mathrm{motor}}\omega,
+\end{equation}
+
+while the mechanical power extracted by the generator is
+
+\begin{equation}
+P_{\mathrm{gen,mech}}
+=
+\tau_{\mathrm{gen}}\omega.
+\end{equation}
+
+Mechanical losses are represented by
+
+\begin{equation}
+P_{\mathrm{loss}}
+=
+\tau_{\mathrm{loss}}\omega.
+\end{equation}
+
+Electrical power is calculated independently as
+
+\begin{equation}
+P_{\mathrm{elec}}
+=
+VI.
+\end{equation}
+
+The distinction between mechanical and electrical power is maintained
+throughout the simulation in order to avoid incorrectly identifying
+stored or transferred energy as newly generated energy.
+
+\subsection{Energy Balance Verification}
+
+An essential simulation diagnostic is the energy residual.
+
+Let
+
+\begin{equation}
+E_{\mathrm{mech}}(t)
+\end{equation}
+
+denote the total mechanical energy.
+
+The numerical energy balance can be expressed as
+
+\begin{equation}
+R_E(t)
+=
+E_{\mathrm{mech}}(t)
+-
+E_{\mathrm{mech}}(0)
+-
+\int_0^t
+\left(
+P_{\mathrm{motor}}
++
+P_{\mathrm{grav}}
+-
+P_{\mathrm{gen}}
+-
+P_{\mathrm{loss}}
+\right)
+\,d\tau.
+\end{equation}
+
+For a numerically consistent implementation,
+
+\begin{equation}
+R_E(t)
+\rightarrow 0
+\end{equation}
+
+as the integration accuracy is increased, subject to modelling
+approximations and numerical error.
+
+The energy residual shall therefore be monitored throughout each
+simulation.
+
+\subsection{Angular Momentum Verification}
+
+Angular momentum provides a second independent consistency check.
+
+For the equivalent rotational system,
+
+\begin{equation}
+L
+=
+I_{\mathrm{eq}}\omega.
+\end{equation}
+
+The applied external torque satisfies
+
+\begin{equation}
+\frac{dL}{dt}
+=
+\tau_{\mathrm{net}}.
+\end{equation}
+
+The numerical solution shall be checked against this relationship.
+
+Any persistent discrepancy between the calculated torque and the
+observed rate of change of angular momentum indicates an implementation
+error, an inconsistent model, or an inadequately resolved numerical
+integration.
+
+\subsection{Cycle Analysis}
+
+If the machine is intended to operate cyclically, simulation results
+shall be evaluated over complete mechanical cycles.
+
+Let the cycle period be
+
+\begin{equation}
+T_c.
+\end{equation}
+
+The net change in mechanical energy over one complete cycle is
+
+\begin{equation}
+\Delta E_{\mathrm{cycle}}
+=
+E(t+T_c)-E(t).
+\end{equation}
+
+For a perfectly periodic conservative mechanical configuration,
+
+\begin{equation}
+\Delta E_{\mathrm{cycle}}=0
+\end{equation}
+
+in the absence of external energy input and losses.
+
+When losses and external electrical input are present, the measured
+cycle energy must satisfy the corresponding energy balance.
+
+Cycle analysis is therefore more informative than observing a temporary
+increase in rotational speed during only part of a cycle.
+
+\subsection{Parameter Sweeps}
+
+The influence of uncertain or design parameters may be investigated
+using parameter sweeps.
+
+For a parameter $p$, a set of simulations may be defined as
+
+\begin{equation}
+p
+\in
+\left[
+p_{\min},p_{\max}
+\right].
+\end{equation}
+
+For each value of $p$, quantities such as maximum angular velocity,
+average generator power, total energy loss, and cycle energy balance
+can be calculated.
+
+This approach allows sensitivity to be quantified without assuming a
+single parameter value to be exact.
+
+\subsection{Sensitivity Analysis}
+
+The sensitivity of an output quantity $y$ to a parameter $p$ may be
+approximated numerically by
+
+\begin{equation}
+S_p
+=
+\frac{\partial y}{\partial p}.
+\end{equation}
+
+A normalized sensitivity coefficient may also be defined as
+
+\begin{equation}
+S_p^{*}
+=
+\frac{p}{y}
+\frac{\partial y}{\partial p}.
+\end{equation}
+
+Sensitivity analysis is particularly important for parameters such as
+mass distribution, moment of inertia, friction coefficients, geometric
+dimensions, and motor-generator efficiency.
+
+\subsection{Numerical Convergence}
+
+A simulation result should not be accepted solely because a numerical
+solver produces a trajectory.
+
+The time step shall be progressively reduced to verify convergence.
+
+For example,
+
+\begin{equation}
+\Delta t,
+\qquad
+\frac{\Delta t}{2},
+\qquad
+\frac{\Delta t}{4}
+\end{equation}
+
+may be compared.
+
+If the principal quantities of interest converge toward stable values,
+the numerical solution is considered sufficiently resolved for the
+chosen model.
+
+The convergence of energy and momentum residuals shall also be checked.
+
+\subsection{Simulation Scenarios}
+
+The research program should evaluate several distinct simulation
+scenarios.
+
+\subsubsection{Ideal Mechanical Model}
+
+The first scenario excludes losses and electrical conversion
+inefficiencies.
+
+This provides a baseline for studying the purely mechanical behaviour
+of the proposed geometry.
+
+\subsubsection{Mechanical Loss Model}
+
+The second scenario introduces bearing friction, viscous damping,
+windage, and other relevant mechanical losses.
+
+This determines how the idealized dynamics change when realistic
+resistive effects are introduced.
+
+\subsubsection{Motor-Generator Model}
+
+The third scenario introduces the motor and generator models.
+
+The simulation then evaluates the interaction between mechanical
+rotation and electrical power conversion.
+
+\subsubsection{Full System Model}
+
+The final scenario combines gravitational dynamics, rotational
+dynamics, flywheel storage, motor-generator behaviour, mechanical
+losses, and control inputs.
+
+This represents the highest-fidelity model available within the
+research framework.
+
+\subsection{Reproducibility}
+
+Every simulation shall be reproducible from the source code and
+documented parameters.
+
+The simulation record should include:
+
+\begin{itemize}
+    \item model version;
+    \item parameter set;
+    \item initial conditions;
+    \item integration method;
+    \item simulation duration;
+    \item time step or solver tolerances;
+    \item software version;
+    \item generated data files;
+    \item generated figures;
+    \item numerical validation results.
+\end{itemize}
+
+Simulation outputs should be stored separately from source code.
+
+The research repository therefore distinguishes between model source
+files, input data, processed data, simulation outputs, and generated
+figures.
+
+\subsection{Interpretation of Simulation Results}
+
+Simulation results shall be interpreted in accordance with the
+assumptions and limitations of the mathematical model.
+
+A transient increase in angular velocity does not demonstrate sustained
+energy production.
+
+Similarly, a positive instantaneous gravitational power,
+
+\begin{equation}
+P_{\mathrm{grav}}>0,
+\end{equation}
+
+does not imply positive net energy production over a complete cycle.
+
+The relevant quantity for assessing the machine as a complete system is
+the integrated energy balance over the specified operating interval.
+
+Accordingly, the principal performance criterion is defined as
+
+\begin{equation}
+E_{\mathrm{net}}
+=
+E_{\mathrm{out}}
+-
+E_{\mathrm{in}},
+\end{equation}
+
+with all relevant external energy flows explicitly included.
+
+A complete assessment must distinguish between temporary energy transfer,
+energy storage, energy conversion, and genuinely external energy input.
+
+\subsection{Simulation Outputs}
+
+The following quantities shall be recorded as functions of time:
+
+\begin{itemize}
+    \item angular position $\theta(t)$;
+    \item angular velocity $\omega(t)$;
+    \item angular acceleration $\alpha(t)$;
+    \item gravitational torque $\tau_{\mathrm{grav}}(t)$;
+    \item motor torque $\tau_{\mathrm{motor}}(t)$;
+    \item generator torque $\tau_{\mathrm{gen}}(t)$;
+    \item mechanical loss torque $\tau_{\mathrm{loss}}(t)$;
+    \item gravitational potential energy;
+    \item rotational kinetic energy;
+    \item flywheel energy;
+    \item motor electrical power;
+    \item generator electrical power;
+    \item total energy residual.
+\end{itemize}
+
+These quantities provide the basis for the analysis presented in the
+following chapters.
+
+\subsection{Limitations}
+
+The numerical simulation cannot establish physical validity beyond the
+validity of the underlying mathematical model.
+
+In particular, simulations cannot compensate for:
+
+\begin{itemize}
+    \item incorrect assumptions;
+    \item inaccurate geometry;
+    \item incorrect mass distributions;
+    \item underestimated mechanical losses;
+    \item incorrect motor or generator parameters;
+    \item numerical implementation errors;
+    \item violations of conservation laws.
+\end{itemize}
+
+Consequently, numerical results shall be regarded as model predictions
+until they are supported by analytical verification and, where
+appropriate, experimental measurements.
+
+The simulation framework defined in this chapter provides the
+computational basis for the quantitative results presented in the next
+chapter.

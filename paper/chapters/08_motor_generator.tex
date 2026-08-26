@@ -1,0 +1,487 @@
+\section{Motor and Generator Model}
+
+The motor-generator subsystem provides the electromechanical interface
+between the rotating mechanical system and the electrical domain. In the
+present theoretical model, the motor and generator are treated as
+reversible electromechanical devices whose operating mode depends on the
+direction of energy transfer.
+
+The purpose of this section is to establish a mathematical representation
+suitable for coupling the electrical and mechanical models developed in
+the subsequent analysis.
+
+\subsection{Electromechanical Conversion}
+
+An ideal rotating electrical machine converts mechanical power into
+electrical power when operating as a generator, and electrical power into
+mechanical power when operating as a motor.
+
+The instantaneous mechanical power is
+
+\begin{equation}
+P_{\mathrm{mech}}
+=
+\tau_e \omega,
+\end{equation}
+
+where $\tau_e$ is the electromagnetic torque and $\omega$ is the angular
+velocity of the rotor.
+
+For an ideal lossless conversion,
+
+\begin{equation}
+P_{\mathrm{elec}}
+=
+P_{\mathrm{mech}}.
+\end{equation}
+
+A realistic machine includes conversion losses. Its efficiency can
+therefore be represented by
+
+\begin{equation}
+\eta_{\mathrm{em}}
+=
+\frac{P_{\mathrm{out}}}{P_{\mathrm{in}}},
+\end{equation}
+
+with the appropriate definition of input and output power depending on
+whether the machine is operating as a motor or as a generator.
+
+\subsection{Motor Model}
+
+In motor operation, electrical power is supplied to the machine and
+converted into mechanical power.
+
+The mechanical equation of motion can be written as
+
+\begin{equation}
+I_m\frac{d\omega}{dt}
+=
+\tau_m
+-
+\tau_{\mathrm{load}}
+-
+\tau_{\mathrm{loss}},
+\end{equation}
+
+where $I_m$ is the equivalent rotor inertia, $\tau_m$ is the
+electromagnetic motor torque, $\tau_{\mathrm{load}}$ is the external
+mechanical load torque, and $\tau_{\mathrm{loss}}$ represents mechanical
+losses.
+
+A simplified torque relationship may be expressed as
+
+\begin{equation}
+\tau_m
+=
+K_t i,
+\end{equation}
+
+where $K_t$ is the torque constant and $i$ is the relevant motor current.
+
+The corresponding mechanical power is
+
+\begin{equation}
+P_m
+=
+\tau_m\omega.
+\end{equation}
+
+\subsection{Generator Model}
+
+In generator operation, mechanical energy is supplied to the rotating
+machine and converted into electrical energy.
+
+The electromagnetic torque produced by the generator opposes the
+mechanical rotation under normal power-generation operation. The
+mechanical equation can therefore be written as
+
+\begin{equation}
+I_g\frac{d\omega}{dt}
+=
+\tau_{\mathrm{drive}}
+-
+\tau_g
+-
+\tau_{\mathrm{loss}},
+\end{equation}
+
+where $I_g$ is the generator inertia, $\tau_{\mathrm{drive}}$ is the
+driving mechanical torque, and $\tau_g$ is the electromagnetic generator
+torque.
+
+The electrical output power is related to the generator torque by
+
+\begin{equation}
+P_g
+=
+\tau_g\omega.
+\end{equation}
+
+In the ideal case,
+
+\begin{equation}
+P_{\mathrm{electrical,out}}
+=
+P_g.
+\end{equation}
+
+For a real machine,
+
+\begin{equation}
+P_{\mathrm{electrical,out}}
+=
+\eta_g \tau_g\omega,
+\end{equation}
+
+where $\eta_g$ is the generator conversion efficiency.
+
+\subsection{Back Electromotive Force}
+
+For a simplified rotating electrical machine, the generated
+electromotive force can be represented as
+
+\begin{equation}
+E
+=
+K_e\omega,
+\end{equation}
+
+where $K_e$ is the back-electromotive-force constant.
+
+A simple electrical circuit model is
+
+\begin{equation}
+V
+=
+Ri
++
+L\frac{di}{dt}
++
+K_e\omega,
+\end{equation}
+
+where $V$ is the applied electrical voltage, $R$ is the winding
+resistance, and $L$ is the effective winding inductance.
+
+The exact form of the electrical equation depends on the machine
+topology. The above equation is used only as a first-order lumped
+representation.
+
+\subsection{Torque and Current}
+
+For a simplified linear electromechanical model, electromagnetic torque
+is proportional to current:
+
+\begin{equation}
+\tau_e
+=
+K_t i.
+\end{equation}
+
+The electromagnetic power is therefore
+
+\begin{equation}
+P_e
+=
+\tau_e\omega
+=
+K_t i\omega.
+\end{equation}
+
+Under a consistent choice of SI units and machine constants, the
+idealized reciprocal relationship between $K_t$ and $K_e$ provides the
+electromechanical coupling between the electrical and mechanical
+domains.
+
+\subsection{Electrical Losses}
+
+The primary electrical loss considered in the initial model is resistive
+loss:
+
+\begin{equation}
+P_R
+=
+Ri^2.
+\end{equation}
+
+Additional losses may include magnetic losses, switching losses,
+mechanical bearing losses, windage, and other parasitic effects.
+
+For the initial theoretical model, these additional losses may be
+represented by an aggregate term
+
+\begin{equation}
+P_{\mathrm{loss,elec}}
+=
+P_R
++
+P_{\mathrm{mag}}
++
+P_{\mathrm{other}}.
+\end{equation}
+
+The parameters associated with these losses should be determined from
+machine specifications or experimental measurements whenever possible.
+
+\subsection{Mechanical Losses}
+
+The mechanical losses of the rotating electrical machine may be
+represented using a viscous damping model:
+
+\begin{equation}
+\tau_{\mathrm{visc}}
+=
+c_m\omega.
+\end{equation}
+
+The associated power loss is
+
+\begin{equation}
+P_{\mathrm{visc}}
+=
+c_m\omega^2.
+\end{equation}
+
+A Coulomb friction contribution can additionally be included:
+
+\begin{equation}
+\tau_{\mathrm{friction}}
+=
+c_m\omega
++
+\tau_c\operatorname{sgn}(\omega).
+\end{equation}
+
+The complete loss model can be refined as experimental data become
+available.
+
+\subsection{Motor-Generator Energy Balance}
+
+For the electromechanical subsystem, conservation of energy requires
+
+\begin{equation}
+P_{\mathrm{electrical,in}}
++
+P_{\mathrm{mechanical,in}}
+=
+P_{\mathrm{electrical,out}}
++
+P_{\mathrm{mechanical,out}}
++
+P_{\mathrm{loss}}.
+\end{equation}
+
+For motor operation, the principal energy flow is
+
+\begin{equation}
+P_{\mathrm{electrical,in}}
+\rightarrow
+P_{\mathrm{mechanical,out}}.
+\end{equation}
+
+For generator operation, the direction is reversed:
+
+\begin{equation}
+P_{\mathrm{mechanical,in}}
+\rightarrow
+P_{\mathrm{electrical,out}}.
+\end{equation}
+
+The machine therefore transfers energy between domains but does not
+constitute an independent source of energy.
+
+\subsection{Motor-Generator Coupling}
+
+When the motor-generator is mechanically coupled to the flywheel, the
+combined rotational equation may be written as
+
+\begin{equation}
+I_{\mathrm{eq}}
+\frac{d\omega}{dt}
+=
+\tau_{\mathrm{grav}}
++
+\tau_{\mathrm{motor}}
+-
+\tau_{\mathrm{generator}}
+-
+\tau_{\mathrm{loss}},
+\end{equation}
+
+where $I_{\mathrm{eq}}$ is the equivalent rotational inertia referred to
+the common shaft.
+
+The corresponding mechanical power balance is
+
+\begin{equation}
+\frac{dE_{\mathrm{rot}}}{dt}
+=
+P_{\mathrm{grav}}
++
+P_{\mathrm{motor}}
+-
+P_{\mathrm{generator}}
+-
+P_{\mathrm{loss}}.
+\end{equation}
+
+This equation provides the principal coupling between the rotational
+dynamics and the electrical subsystem.
+
+\subsection{Operating Modes}
+
+The machine model distinguishes between several possible operating
+conditions.
+
+\begin{itemize}
+    \item \textbf{Motor mode:} electrical energy is supplied to produce
+          mechanical torque.
+    \item \textbf{Generator mode:} mechanical energy is converted into
+          electrical energy.
+    \item \textbf{Regenerative mode:} mechanical energy stored in the
+          rotating system is returned to the electrical subsystem.
+    \item \textbf{Idle mode:} the machine exchanges negligible useful
+          power with the external electrical system.
+\end{itemize}
+
+The transition between these modes must be explicitly defined in a
+numerical simulation to avoid introducing artificial energy into the
+system.
+
+\subsection{Control Variables}
+
+The principal electrical control variables may include voltage,
+current, electromagnetic torque, and generator load.
+
+A generic control input can be represented by
+
+\begin{equation}
+u(t)
+=
+\left[
+V(t),\,
+i(t),\,
+\tau_e(t)
+\right].
+\end{equation}
+
+The control strategy must be defined independently from the physical
+energy balance. In particular, a controller can redistribute energy
+within the system but cannot create net energy.
+
+\subsection{Efficiency}
+
+For motor operation, the mechanical output efficiency may be written as
+
+\begin{equation}
+\eta_m
+=
+\frac{P_{\mathrm{mechanical,out}}}
+{P_{\mathrm{electrical,in}}}.
+\end{equation}
+
+For generator operation,
+
+\begin{equation}
+\eta_g
+=
+\frac{P_{\mathrm{electrical,out}}}
+{P_{\mathrm{mechanical,in}}}.
+\end{equation}
+
+For a motor-generator cycle involving both conversion directions, the
+combined efficiency is approximately
+
+\begin{equation}
+\eta_{\mathrm{cycle}}
+=
+\eta_m\eta_g,
+\end{equation}
+
+provided that the two conversion efficiencies are defined consistently
+and other losses are treated separately.
+
+Since realistic efficiencies satisfy
+
+\begin{equation}
+0 < \eta_m < 1,
+\qquad
+0 < \eta_g < 1,
+\end{equation}
+
+a complete electrical-mechanical-electrical conversion cycle necessarily
+involves energy losses.
+
+\subsection{Cycle Energy Balance}
+
+For a complete operating cycle of duration $T$, the net electrical
+energy delivered externally is
+
+\begin{equation}
+E_{\mathrm{out}}
+=
+\int_0^T
+P_{\mathrm{electrical,out}}(t)\,dt.
+\end{equation}
+
+The corresponding electrical energy supplied to the machine is
+
+\begin{equation}
+E_{\mathrm{in}}
+=
+\int_0^T
+P_{\mathrm{electrical,in}}(t)\,dt.
+\end{equation}
+
+The complete system must also account for changes in stored mechanical
+energy:
+
+\begin{equation}
+\Delta E_{\mathrm{stored}}
+=
+E_{\mathrm{in}}
+-
+E_{\mathrm{out}}
+-
+E_{\mathrm{loss}},
+\end{equation}
+
+where $E_{\mathrm{loss}}$ represents the total dissipated energy over
+the cycle.
+
+For a periodic steady state in which all internal state variables return
+to their initial values,
+
+\begin{equation}
+\Delta E_{\mathrm{stored}}=0.
+\end{equation}
+
+The resulting balance becomes
+
+\begin{equation}
+E_{\mathrm{in}}
+=
+E_{\mathrm{out}}
++
+E_{\mathrm{loss}}.
+\end{equation}
+
+This condition is an essential validation criterion for the numerical
+model.
+
+\subsection{Role in the Complete Machine Model}
+
+The motor-generator model provides the electromechanical coupling
+required to connect the rotating gravitational and flywheel subsystems
+to an electrical load.
+
+The subsequent machine model will combine the equations established in
+the previous sections into a unified dynamical system. This will allow
+the simulation to track angular position, angular velocity, torque,
+electrical current, electrical power, stored energy, and dissipative
+losses simultaneously.
+
+The central modelling principle is that the motor-generator subsystem
+can transfer and convert energy, but cannot provide a net energy source
+without an explicitly defined external input.

@@ -1,0 +1,707 @@
+\section{Theoretical Foundations}
+
+The analysis of the Chas Campbell Gravitational Engine is based on the
+principles of classical mechanics, gravitational potential energy,
+rotational dynamics, and conservation of energy.
+
+The purpose of this section is to establish the physical and mathematical
+principles used throughout the remainder of the research. The specific
+geometry and mechanical configuration of the proposed machine are introduced
+later, after the fundamental quantities and governing laws have been defined.
+
+\subsection{Classical mechanics}
+
+The mechanical behavior of the system is described within the framework of
+Newtonian mechanics.
+
+For a particle of mass $m$ subjected to a resultant force $\mathbf{F}$,
+Newton's second law is
+
+\begin{equation}
+    \mathbf{F}
+    =
+    m\mathbf{a},
+\end{equation}
+
+where $\mathbf{a}$ is the acceleration of the particle.
+
+For a system containing several bodies, Newton's equations can be applied
+individually to each body or to the system as a whole, depending on the
+chosen system boundary.
+
+The equations of motion provide the relationship between applied forces,
+mass, acceleration, and the resulting mechanical trajectory.
+
+\subsection{Position and velocity}
+
+The position of a particle or body is represented by the vector
+
+\begin{equation}
+    \mathbf{r}(t).
+\end{equation}
+
+Its velocity is defined as
+
+\begin{equation}
+    \mathbf{v}(t)
+    =
+    \frac{d\mathbf{r}}{dt},
+\end{equation}
+
+and its acceleration is
+
+\begin{equation}
+    \mathbf{a}(t)
+    =
+    \frac{d\mathbf{v}}{dt}
+    =
+    \frac{d^2\mathbf{r}}{dt^2}.
+\end{equation}
+
+These quantities describe translational motion and will be used when
+analyzing the trajectories of masses within the proposed mechanism.
+
+\subsection{Work and mechanical power}
+
+The infinitesimal mechanical work performed by a force $\mathbf{F}$ during
+an infinitesimal displacement $d\mathbf{r}$ is
+
+\begin{equation}
+    dW
+    =
+    \mathbf{F}\cdot d\mathbf{r}.
+\end{equation}
+
+The total work performed between two positions is therefore
+
+\begin{equation}
+    W
+    =
+    \int_{\mathbf{r}_1}^{\mathbf{r}_2}
+    \mathbf{F}\cdot d\mathbf{r}.
+\end{equation}
+
+Mechanical power is the rate at which work is performed:
+
+\begin{equation}
+    P
+    =
+    \frac{dW}{dt}.
+\end{equation}
+
+For translational motion, this becomes
+
+\begin{equation}
+    P
+    =
+    \mathbf{F}\cdot\mathbf{v}.
+\end{equation}
+
+For rotational motion, the corresponding expression is
+
+\begin{equation}
+    P
+    =
+    \tau\omega,
+\end{equation}
+
+where $\tau$ is the applied torque and $\omega$ is the angular velocity.
+
+These relationships are fundamental for determining the instantaneous power
+transferred between the different components of the machine.
+
+\subsection{Gravitational force}
+
+Near the surface of the Earth, the gravitational force acting on a mass $m$
+is approximated by
+
+\begin{equation}
+    \mathbf{F}_g
+    =
+    m\mathbf{g},
+\end{equation}
+
+where $\mathbf{g}$ is the local gravitational acceleration vector.
+
+For the initial model, the gravitational acceleration is considered uniform
+and its magnitude is approximated by
+
+\begin{equation}
+    g
+    \simeq
+    \SI{9.81}{\meter\per\second\squared}.
+\end{equation}
+
+The corresponding force magnitude is therefore
+
+\begin{equation}
+    F_g
+    =
+    mg.
+\end{equation}
+
+The direction of the gravitational force is approximately vertical and
+downward.
+
+This approximation is sufficient for a first-order analysis provided that
+the dimensions of the machine are small compared with the spatial scale over
+which the terrestrial gravitational field varies significantly.
+
+\subsection{Gravitational potential energy}
+
+The gravitational potential energy of a mass $m$ at height $h$ relative to
+a chosen reference level is
+
+\begin{equation}
+    U_g
+    =
+    mgh.
+\end{equation}
+
+For a system containing multiple masses, the total gravitational potential
+energy is
+
+\begin{equation}
+    U_g
+    =
+    \sum_i m_i g h_i.
+\end{equation}
+
+The change in gravitational potential energy between two configurations is
+
+\begin{equation}
+    \Delta U_g
+    =
+    U_{g,2}
+    -
+    U_{g,1}.
+\end{equation}
+
+Consequently,
+
+\begin{equation}
+    \Delta U_g
+    =
+    \sum_i m_i g
+    \left(
+        h_{i,2}-h_{i,1}
+    \right).
+\end{equation}
+
+A reduction in gravitational potential energy can provide mechanical energy
+to the system. However, the corresponding energy must be accounted for in
+the complete energy balance.
+
+In particular, gravitational potential energy does not constitute an
+independent source of energy. It represents energy associated with the
+configuration of the masses within the gravitational field.
+
+\subsection{Conservative forces}
+
+Gravity is treated as a conservative force within the terrestrial
+approximation used in this work.
+
+For a conservative force, the work performed between two configurations
+depends only on the initial and final states and not on the path followed.
+
+The relationship between gravitational force and potential energy can be
+written as
+
+\begin{equation}
+    \mathbf{F}_g
+    =
+    -\nabla U_g.
+\end{equation}
+
+In the one-dimensional vertical case,
+
+\begin{equation}
+    F_g
+    =
+    -\frac{dU_g}{dh}.
+\end{equation}
+
+Using
+
+\begin{equation}
+    U_g = mgh,
+\end{equation}
+
+one obtains
+
+\begin{equation}
+    F_g
+    =
+    -mg,
+\end{equation}
+
+when the positive vertical direction is defined upward.
+
+This relationship provides the basis for deriving the gravitational forces
+and torques acting on the individual components of the proposed machine.
+
+\subsection{Kinetic energy}
+
+The translational kinetic energy of a body of mass $m$ moving with speed $v$
+is
+
+\begin{equation}
+    T_{\mathrm{trans}}
+    =
+    \frac{1}{2}mv^2.
+\end{equation}
+
+For a rigid body rotating about a fixed axis, the rotational kinetic energy
+is
+
+\begin{equation}
+    T_{\mathrm{rot}}
+    =
+    \frac{1}{2}I\omega^2,
+\end{equation}
+
+where $I$ is the moment of inertia about the axis of rotation.
+
+For a system containing both translational and rotational degrees of
+freedom, the total kinetic energy is obtained by summing the appropriate
+contributions.
+
+\subsection{Moment of inertia}
+
+The moment of inertia quantifies the resistance of a body to changes in its
+rotational motion.
+
+For a discrete collection of point masses,
+
+\begin{equation}
+    I
+    =
+    \sum_i m_i r_i^2,
+\end{equation}
+
+where $r_i$ is the perpendicular distance of mass $m_i$ from the rotational
+axis.
+
+For a continuous mass distribution,
+
+\begin{equation}
+    I
+    =
+    \int r^2\,dm.
+\end{equation}
+
+The moment of inertia depends not only on the total mass of the system but
+also on the spatial distribution of that mass.
+
+This property is particularly important for the present research because
+changes in the position of masses relative to a rotational axis can modify
+the rotational response of the system.
+
+\subsection{Torque}
+
+The torque produced by a force $\mathbf{F}$ applied at position
+$\mathbf{r}$ relative to a chosen rotational axis is
+
+\begin{equation}
+    \boldsymbol{\tau}
+    =
+    \mathbf{r}\times\mathbf{F}.
+\end{equation}
+
+Its magnitude is
+
+\begin{equation}
+    \tau
+    =
+    rF\sin\theta,
+\end{equation}
+
+where $\theta$ is the angle between the position vector and the applied
+force.
+
+For a gravitational force acting on a mass,
+
+\begin{equation}
+    \boldsymbol{\tau}_g
+    =
+    \mathbf{r}\times m\mathbf{g}.
+\end{equation}
+
+The gravitational torque depends on both the magnitude of the gravitational
+force and the moment arm relative to the rotational axis.
+
+The sign of the torque depends on the selected positive direction of
+rotation.
+
+\subsection{Rotational dynamics}
+
+For a rigid body rotating about a fixed axis with constant moment of inertia,
+the rotational equation of motion is
+
+\begin{equation}
+    I\dot{\omega}
+    =
+    \sum \tau.
+\end{equation}
+
+Since
+
+\begin{equation}
+    \omega
+    =
+    \dot{\theta},
+\end{equation}
+
+the rotational equation may also be written as
+
+\begin{equation}
+    I\ddot{\theta}
+    =
+    \sum \tau.
+\end{equation}
+
+If the moment of inertia changes with time or configuration, the more general
+angular-momentum equation is
+
+\begin{equation}
+    \frac{d}{dt}
+    \left(
+        I\omega
+    \right)
+    =
+    \sum \tau.
+\end{equation}
+
+This distinction will be important when analyzing configurations in which
+masses move relative to the rotational axis.
+
+\subsection{Angular momentum}
+
+The angular momentum of a rigid body rotating about a fixed axis is
+
+\begin{equation}
+    L
+    =
+    I\omega.
+\end{equation}
+
+The general equation governing angular momentum is
+
+\begin{equation}
+    \frac{d\mathbf{L}}{dt}
+    =
+    \boldsymbol{\tau}_{\mathrm{ext}},
+\end{equation}
+
+where $\boldsymbol{\tau}_{\mathrm{ext}}$ is the resultant external torque.
+
+In the absence of external torque about the selected axis,
+
+\begin{equation}
+    \frac{d\mathbf{L}}{dt}
+    =
+    0,
+\end{equation}
+
+and angular momentum is conserved.
+
+This conservation law provides an additional independent method for checking
+the consistency of the rotational model.
+
+\subsection{Energy conservation}
+
+The total energy of an isolated physical system is conserved.
+
+For the mechanical system considered in this research, the principal
+contributions are gravitational potential energy, translational kinetic
+energy, and rotational kinetic energy.
+
+An idealized mechanical energy can therefore be represented as
+
+\begin{equation}
+    E_{\mathrm{mech}}
+    =
+    T_{\mathrm{trans}}
+    +
+    T_{\mathrm{rot}}
+    +
+    U_g.
+\end{equation}
+
+For an ideal conservative system,
+
+\begin{equation}
+    \frac{dE_{\mathrm{mech}}}{dt}
+    =
+    0.
+\end{equation}
+
+Thus,
+
+\begin{equation}
+    E_{\mathrm{mech},1}
+    =
+    E_{\mathrm{mech},2}.
+\end{equation}
+
+When non-conservative forces or external energy transfers are present, the
+energy equation must be modified accordingly.
+
+A general energy balance can be written as
+
+\begin{equation}
+    E_{\mathrm{final}}
+    =
+    E_{\mathrm{initial}}
+    +
+    E_{\mathrm{input}}
+    -
+    E_{\mathrm{output}}
+    -
+    E_{\mathrm{loss}}.
+\end{equation}
+
+This equation will form one of the principal validation criteria for the
+complete machine model.
+
+\subsection{Energy over a complete cycle}
+
+The distinction between instantaneous power and net energy transfer over a
+complete cycle is essential.
+
+The instantaneous mechanical power may be positive during one part of a
+cycle and negative during another part. Consequently, an apparent power
+output during part of the motion cannot by itself demonstrate sustained
+energy production.
+
+For a periodic mechanical process, the net work over one complete cycle is
+
+\begin{equation}
+    W_{\mathrm{cycle}}
+    =
+    \oint
+    \tau\,d\theta.
+\end{equation}
+
+For a conservative system returning to its initial configuration, the net
+work associated with conservative internal forces over the complete cycle
+is zero:
+
+\begin{equation}
+    \oint
+    \tau_{\mathrm{conservative}}\,d\theta
+    =
+    0.
+\end{equation}
+
+If dissipative effects are present, additional work must be supplied to
+compensate for the associated energy losses.
+
+Therefore, the condition for sustained cyclic operation must be evaluated
+using the complete system energy balance rather than by examining a single
+portion of the trajectory.
+
+\subsection{Dissipative forces}
+
+Real mechanical systems contain dissipative mechanisms.
+
+A simplified viscous rotational loss model can be represented by
+
+\begin{equation}
+    \tau_{\mathrm{damping}}
+    =
+    -c\omega,
+\end{equation}
+
+where $c$ is an effective damping coefficient.
+
+A simplified Coulomb friction model can be represented by
+
+\begin{equation}
+    \tau_{\mathrm{friction}}
+    =
+    -\tau_c
+    \operatorname{sgn}(\omega),
+\end{equation}
+
+where $\tau_c$ is an effective friction torque.
+
+These models are approximations. More detailed representations may be
+introduced when experimental or manufacturer data become available.
+
+Dissipative effects always need to be included when evaluating the
+performance of a physical implementation.
+
+\subsection{Flywheel energy storage}
+
+A flywheel stores mechanical energy in rotational motion.
+
+For a flywheel with moment of inertia $I_f$ and angular velocity
+$\omega_f$, the stored kinetic energy is
+
+\begin{equation}
+    E_f
+    =
+    \frac{1}{2}I_f\omega_f^2.
+\end{equation}
+
+The change in stored energy between two rotational states is
+
+\begin{equation}
+    \Delta E_f
+    =
+    \frac{1}{2}I_f
+    \left(
+        \omega_{f,2}^2
+        -
+        \omega_{f,1}^2
+    \right).
+\end{equation}
+
+The flywheel can therefore absorb energy during one part of a cycle and
+release energy during another part.
+
+However, this storage mechanism does not constitute energy generation.
+Over a complete cycle, the energy stored in the flywheel must be accounted
+for in the overall energy balance.
+
+\subsection{Electromechanical conversion}
+
+When an electric motor or generator is connected to the mechanical system,
+energy can be transferred between electrical and mechanical domains.
+
+The mechanical power associated with a rotating shaft is
+
+\begin{equation}
+    P_{\mathrm{mech}}
+    =
+    \tau\omega.
+\end{equation}
+
+For an ideal electromechanical converter,
+
+\begin{equation}
+    P_{\mathrm{electrical}}
+    =
+    P_{\mathrm{mech}}.
+\end{equation}
+
+For a real converter, losses result in
+
+\begin{equation}
+    P_{\mathrm{out}}
+    =
+    \eta P_{\mathrm{in}},
+\end{equation}
+
+where
+
+\begin{equation}
+    0 < \eta \leq 1.
+\end{equation}
+
+The motor and generator are therefore treated as energy-conversion devices
+rather than independent energy sources.
+
+Their detailed mathematical representation is developed later in the
+research.
+
+\subsection{Dimensional consistency}
+
+All equations used in the theoretical model must satisfy dimensional
+consistency.
+
+For example, gravitational potential energy is
+
+\begin{equation}
+    U_g = mgh,
+\end{equation}
+
+with dimensions
+
+\begin{equation}
+    [U_g]
+    =
+    \si{\kilogram\meter\squared\per\second\squared}.
+\end{equation}
+
+This corresponds to the SI unit of joule.
+
+Similarly, rotational kinetic energy is
+
+\begin{equation}
+    T_{\mathrm{rot}}
+    =
+    \frac{1}{2}I\omega^2,
+\end{equation}
+
+where
+
+\begin{equation}
+    [I]
+    =
+    \si{\kilogram\meter\squared}
+\end{equation}
+
+and
+
+\begin{equation}
+    [\omega]
+    =
+    \si{\radian\per\second}.
+\end{equation}
+
+Since the radian is dimensionless in the SI system, the resulting dimension
+is again that of energy.
+
+Dimensional analysis will be used throughout the subsequent mathematical
+development as a basic consistency check.
+
+\subsection{Limiting cases}
+
+A valid mathematical model should reproduce established physical behavior
+under appropriate limiting conditions.
+
+Several limiting cases are particularly relevant:
+
+\begin{itemize}
+    \item when gravitational effects are removed, the corresponding
+    gravitational force and torque must vanish;
+
+    \item when mechanical losses are set to zero, the model must reduce to
+    the ideal conservative case;
+
+    \item when the applied torque is zero, the rotational dynamics must be
+    consistent with angular-momentum conservation;
+
+    \item when the flywheel inertia approaches zero, its contribution to
+    stored rotational energy must also approach zero;
+
+    \item when the efficiency of an idealized converter approaches unity,
+    conversion losses must approach zero.
+\end{itemize}
+
+These limiting cases provide useful tests for both analytical derivations
+and numerical implementations.
+
+\subsection{Implications for the present research}
+
+The theoretical principles established in this section impose important
+constraints on the interpretation of the proposed gravitational engine.
+
+A change in gravitational potential energy can produce mechanical work, and
+a rotating mass can store substantial kinetic energy. Likewise, a flywheel
+can redistribute mechanical power over time, while a motor or generator can
+transfer energy between electrical and mechanical forms.
+
+None of these mechanisms, considered individually, violates conservation of
+energy.
+
+The central question of the subsequent analysis is therefore whether the
+specific geometry and operating cycle proposed for the Chas Campbell
+Gravitational Engine can produce a sustained mechanical output after all
+energy transfers required to restore the system to its initial state are
+included.
+
+The answer must follow from the equations of motion, energy balances, and
+numerical or experimental evidence developed in the subsequent sections.

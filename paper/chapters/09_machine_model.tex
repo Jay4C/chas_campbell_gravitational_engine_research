@@ -1,0 +1,593 @@
+\section{Machine Model}
+
+This chapter defines the global mathematical model of the Chas Campbell
+Gravitational Engine as an interconnected electromechanical system.
+The objective is to establish a coherent system-level representation
+that can subsequently be implemented numerically and evaluated through
+simulation.
+
+\subsection{System Architecture}
+
+The machine is considered as a coupled system composed of the following
+principal subsystems:
+
+\begin{itemize}
+    \item a gravitational subsystem;
+    \item a rotating mechanical assembly;
+    \item one or more flywheels;
+    \item an electric motor;
+    \item an electric generator;
+    \item mechanical transmission elements;
+    \item structural constraints and bearings;
+    \item control and measurement elements.
+\end{itemize}
+
+The complete system is represented schematically as an energy and
+momentum transfer chain:
+
+\begin{equation}
+\text{Electrical Input}
+\rightarrow
+\text{Motor}
+\rightarrow
+\text{Mechanical Assembly}
+\rightarrow
+\text{Generator}
+\rightarrow
+\text{Electrical Output}.
+\end{equation}
+
+The gravitational and rotational subsystems are coupled through the
+geometry and motion of the masses and rotating components.
+
+\subsection{Generalized Coordinates}
+
+The configuration of the machine is described using a set of generalized
+coordinates
+
+\begin{equation}
+\mathbf{q}
+=
+\begin{bmatrix}
+q_1 & q_2 & \dots & q_n
+\end{bmatrix}^{T}.
+\end{equation}
+
+The corresponding generalized velocities and accelerations are
+
+\begin{equation}
+\dot{\mathbf{q}}
+=
+\frac{d\mathbf{q}}{dt},
+\qquad
+\ddot{\mathbf{q}}
+=
+\frac{d^2\mathbf{q}}{dt^2}.
+\end{equation}
+
+For a simplified single-axis representation, the principal rotational
+coordinate may be written as
+
+\begin{equation}
+\theta(t),
+\end{equation}
+
+with angular velocity
+
+\begin{equation}
+\omega(t) = \dot{\theta}(t)
+\end{equation}
+
+and angular acceleration
+
+\begin{equation}
+\alpha(t) = \dot{\omega}(t).
+\end{equation}
+
+\subsection{Mechanical Dynamics}
+
+The rotational dynamics of the complete mechanical assembly are governed
+by conservation of angular momentum.
+
+For a single equivalent rotational degree of freedom,
+
+\begin{equation}
+I_{\mathrm{eq}}\dot{\omega}
+=
+\tau_{\mathrm{motor}}
++
+\tau_{\mathrm{grav}}
+-
+\tau_{\mathrm{gen}}
+-
+\tau_{\mathrm{loss}},
+\end{equation}
+
+where
+
+\begin{align}
+I_{\mathrm{eq}} & : \text{equivalent rotational inertia},\\
+\tau_{\mathrm{motor}} & : \text{motor torque},\\
+\tau_{\mathrm{grav}} & : \text{gravitational torque},\\
+\tau_{\mathrm{gen}} & : \text{generator reaction torque},\\
+\tau_{\mathrm{loss}} & : \text{mechanical loss torque}.
+\end{align}
+
+The equivalent inertia may include contributions from several rotating
+components:
+
+\begin{equation}
+I_{\mathrm{eq}}
+=
+I_{\mathrm{rot}}
++
+I_{\mathrm{fw}}
++
+I_{\mathrm{motor}}
++
+I_{\mathrm{gen}}
++
+I_{\mathrm{trans}},
+\end{equation}
+
+where the individual terms represent the inertia of the principal
+rotating assembly, flywheel, motor rotor, generator rotor, and
+transmission components, respectively.
+
+When transmission ratios are present, the inertias must be referred to
+a common rotational axis before being combined.
+
+\subsection{Gravitational Contribution}
+
+The gravitational torque is determined by the instantaneous geometry of
+the moving masses.
+
+For a point mass $m_i$ located at position
+
+\begin{equation}
+\mathbf{r}_i(\mathbf{q}),
+\end{equation}
+
+the gravitational force is
+
+\begin{equation}
+\mathbf{F}_{g,i}
+=
+m_i\mathbf{g},
+\end{equation}
+
+where $\mathbf{g}$ denotes the gravitational acceleration vector.
+
+The corresponding torque about the reference axis is
+
+\begin{equation}
+\boldsymbol{\tau}_{g,i}
+=
+\mathbf{r}_i
+\times
+\mathbf{F}_{g,i}.
+\end{equation}
+
+The total gravitational torque is therefore
+
+\begin{equation}
+\boldsymbol{\tau}_{\mathrm{grav}}
+=
+\sum_i
+\mathbf{r}_i
+\times
+m_i\mathbf{g}.
+\end{equation}
+
+For a planar rotational model this expression can be reduced to a scalar
+torque about the principal axis.
+
+The gravitational contribution is therefore a function of the machine
+configuration:
+
+\begin{equation}
+\tau_{\mathrm{grav}}
+=
+\tau_{\mathrm{grav}}(\mathbf{q}).
+\end{equation}
+
+This dependence is important because the gravitational torque may vary
+continuously during a complete mechanical cycle.
+
+\subsection{Motor Model}
+
+The electric motor provides mechanical torque to the rotating system.
+In the most general representation, its mechanical contribution is
+
+\begin{equation}
+\tau_{\mathrm{motor}}
+=
+\tau_{\mathrm{motor}}(u,\omega,\mathbf{x}_m),
+\end{equation}
+
+where $u$ represents the electrical control input and $\mathbf{x}_m$
+represents the internal motor state variables.
+
+For a simplified electromechanical model, the motor may be represented
+by
+
+\begin{equation}
+\tau_{\mathrm{motor}}
+=
+K_t i_m,
+\end{equation}
+
+where $K_t$ is the motor torque constant and $i_m$ is the motor current.
+
+The associated electrical power is
+
+\begin{equation}
+P_{\mathrm{motor}}
+=
+V_m i_m.
+\end{equation}
+
+The mechanical power delivered by the motor is
+
+\begin{equation}
+P_{\mathrm{mech,motor}}
+=
+\tau_{\mathrm{motor}}\omega.
+\end{equation}
+
+These quantities are not necessarily identical because electrical,
+mechanical, and thermal losses may be present.
+
+\subsection{Generator Model}
+
+The generator extracts mechanical power from the rotating system and
+converts it into electrical power.
+
+The mechanical power extracted by the generator is
+
+\begin{equation}
+P_{\mathrm{gen,mech}}
+=
+\tau_{\mathrm{gen}}\omega.
+\end{equation}
+
+The electrical output power is
+
+\begin{equation}
+P_{\mathrm{gen,elec}}
+=
+V_g i_g,
+\end{equation}
+
+where $V_g$ and $i_g$ are the generator terminal voltage and current.
+
+For an idealized generator,
+
+\begin{equation}
+P_{\mathrm{gen,elec}}
+=
+P_{\mathrm{gen,mech}}.
+\end{equation}
+
+For a realistic machine, conversion losses must be included:
+
+\begin{equation}
+P_{\mathrm{gen,elec}}
+=
+\eta_{\mathrm{gen}}
+P_{\mathrm{gen,mech}},
+\end{equation}
+
+where
+
+\begin{equation}
+0 < \eta_{\mathrm{gen}} \leq 1
+\end{equation}
+
+is the generator efficiency.
+
+The generator reaction torque consequently represents a load on the
+mechanical system.
+
+\subsection{Flywheel Coupling}
+
+The flywheel acts as an energy-storage element within the mechanical
+system.
+
+Its rotational kinetic energy is
+
+\begin{equation}
+E_{\mathrm{fw}}
+=
+\frac{1}{2}
+I_{\mathrm{fw}}\omega^2.
+\end{equation}
+
+The rate of change of this stored energy is
+
+\begin{equation}
+\frac{dE_{\mathrm{fw}}}{dt}
+=
+I_{\mathrm{fw}}\omega\dot{\omega}.
+\end{equation}
+
+Equivalently, the flywheel exchanges mechanical power according to
+
+\begin{equation}
+P_{\mathrm{fw}}
+=
+\tau_{\mathrm{fw}}\omega.
+\end{equation}
+
+The flywheel therefore provides a mechanism for temporary storage and
+release of rotational kinetic energy. It does not, by itself, constitute
+a source of net energy.
+
+\subsection{Loss Model}
+
+A realistic machine model must account for losses.
+
+The total mechanical loss torque may be represented as
+
+\begin{equation}
+\tau_{\mathrm{loss}}
+=
+\tau_{\mathrm{friction}}
++
+\tau_{\mathrm{windage}}
++
+\tau_{\mathrm{bearing}}
++
+\tau_{\mathrm{other}}.
+\end{equation}
+
+A simplified viscous-friction model is
+
+\begin{equation}
+\tau_{\mathrm{friction}}
+=
+c\omega,
+\end{equation}
+
+where $c$ is an equivalent viscous damping coefficient.
+
+A more general model may include Coulomb friction:
+
+\begin{equation}
+\tau_{\mathrm{loss}}
+=
+\tau_c\,\operatorname{sgn}(\omega)
++
+c\omega
++
+\tau_{\mathrm{windage}}(\omega).
+\end{equation}
+
+For aerodynamic windage, a quadratic approximation may be used:
+
+\begin{equation}
+\tau_{\mathrm{windage}}
+=
+k_w\omega|\omega|.
+\end{equation}
+
+The parameters of these loss models must ultimately be determined from
+experimental measurements or justified engineering estimates.
+
+\subsection{Complete Mechanical Equation}
+
+Combining the principal mechanical contributions gives
+
+\begin{equation}
+I_{\mathrm{eq}}\dot{\omega}
+=
+\tau_{\mathrm{motor}}
++
+\tau_{\mathrm{grav}}
+-
+\tau_{\mathrm{gen}}
+-
+\tau_{\mathrm{loss}}.
+\end{equation}
+
+The corresponding angular acceleration is
+
+\begin{equation}
+\dot{\omega}
+=
+\frac{
+\tau_{\mathrm{motor}}
++
+\tau_{\mathrm{grav}}
+-
+\tau_{\mathrm{gen}}
+-
+\tau_{\mathrm{loss}}
+}{
+I_{\mathrm{eq}}
+}.
+\end{equation}
+
+This equation constitutes the principal mechanical state equation of the
+simplified machine model.
+
+\subsection{Energy Balance}
+
+The total mechanical energy of the system may be expressed as
+
+\begin{equation}
+E_{\mathrm{mech}}
+=
+E_{\mathrm{grav}}
++
+E_{\mathrm{rot}}
++
+E_{\mathrm{fw}},
+\end{equation}
+
+where $E_{\mathrm{grav}}$ represents gravitational potential energy and
+$E_{\mathrm{rot}}$ and $E_{\mathrm{fw}}$ represent rotational kinetic
+energy contributions.
+
+For a collection of masses,
+
+\begin{equation}
+E_{\mathrm{grav}}
+=
+\sum_i m_i g h_i.
+\end{equation}
+
+The rotational kinetic energy is
+
+\begin{equation}
+E_{\mathrm{rot}}
+=
+\frac{1}{2}I_{\mathrm{eq}}\omega^2.
+\end{equation}
+
+The general energy balance can then be written as
+
+\begin{equation}
+\frac{dE_{\mathrm{mech}}}{dt}
+=
+P_{\mathrm{motor}}
++
+P_{\mathrm{grav}}
+-
+P_{\mathrm{gen}}
+-
+P_{\mathrm{loss}}.
+\end{equation}
+
+For a closed cycle, the gravitational potential energy must return to its
+initial value if the mechanical configuration is also restored to its
+initial state. Consequently, the gravitational contribution cannot be
+treated as an unlimited source of net energy.
+
+This energy balance provides an essential consistency condition for the
+numerical model.
+
+\subsection{State-Space Representation}
+
+For numerical simulation, the machine can be represented by a state
+vector
+
+\begin{equation}
+\mathbf{x}
+=
+\begin{bmatrix}
+\mathbf{q}\\
+\dot{\mathbf{q}}\\
+\mathbf{x}_m\\
+\mathbf{x}_g
+\end{bmatrix},
+\end{equation}
+
+where $\mathbf{x}_m$ and $\mathbf{x}_g$ denote the internal states of the
+motor and generator models.
+
+The general state equation is
+
+\begin{equation}
+\dot{\mathbf{x}}
+=
+\mathbf{f}
+\left(
+\mathbf{x},
+\mathbf{u},
+\mathbf{p},
+t
+\right),
+\end{equation}
+
+where
+
+\begin{align}
+\mathbf{x} & : \text{system state vector},\\
+\mathbf{u} & : \text{control input vector},\\
+\mathbf{p} & : \text{physical parameter vector}.
+\end{align}
+
+The output vector may be defined as
+
+\begin{equation}
+\mathbf{y}
+=
+\mathbf{h}
+\left(
+\mathbf{x},
+\mathbf{u},
+\mathbf{p},
+t
+\right),
+\end{equation}
+
+and may include measurable quantities such as angular velocity,
+angular acceleration, torque, voltage, current, and electrical power.
+
+\subsection{Model Hierarchy}
+
+The machine model is intended to be developed progressively.
+
+The first level is an ideal mechanical model containing only masses,
+inertias, geometry, gravity, and applied torques.
+
+The second level introduces mechanical losses and transmission effects.
+
+The third level introduces motor and generator electrical dynamics.
+
+The fourth level introduces experimentally determined parameters,
+measurement uncertainty, and control-system dynamics.
+
+This hierarchical approach makes it possible to identify the physical
+origin of each predicted effect and prevents unnecessary complexity from
+being introduced before the fundamental mechanical model has been
+validated.
+
+\subsection{Model Validation Requirement}
+
+The mathematical model must be validated independently of any desired
+performance outcome.
+
+In particular, numerical simulations shall not be considered evidence of
+physical feasibility unless the underlying equations, parameters,
+initial conditions, and conservation laws have been independently
+verified.
+
+The following quantities should therefore be monitored during
+simulation:
+
+\begin{itemize}
+    \item total mechanical energy;
+    \item gravitational potential energy;
+    \item rotational kinetic energy;
+    \item flywheel energy;
+    \item motor electrical input power;
+    \item generator electrical output power;
+    \item mechanical losses;
+    \item angular momentum;
+    \item instantaneous torque balance.
+\end{itemize}
+
+A physically consistent simulation should satisfy the corresponding
+energy and momentum balances within the numerical tolerance of the
+integration method.
+
+\subsection{Scope of the Present Model}
+
+The equations presented in this chapter define a system-level framework
+rather than a final validated representation of a physical machine.
+
+The numerical values of the parameters, the exact geometry of the Chas
+Campbell mechanism, the detailed transmission architecture, and the
+electrical characteristics of the motor-generator system must be
+specified separately.
+
+The purpose of the model is therefore to provide a transparent
+mathematical framework in which each proposed mechanism can be tested
+against Newtonian mechanics, rotational dynamics, and conservation of
+energy.
+
+Subsequent chapters will use this framework to define the simulation
+methodology, calculate system behaviour under specified initial
+conditions, and evaluate the resulting performance quantitatively.

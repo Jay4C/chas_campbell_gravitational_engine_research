@@ -1,0 +1,619 @@
+\section{Results}
+
+This chapter presents the results obtained from the mathematical and
+numerical models defined in the preceding chapters.
+
+At the present stage of the research, the purpose of the results is to
+document the behaviour predicted by the model rather than to claim
+experimental validation of the Chas Campbell Gravitational Engine.
+
+\subsection{Overview of the Results}
+
+The numerical framework provides time-dependent values for the principal
+mechanical and electrical quantities of the system.
+
+The quantities of interest include
+
+\begin{itemize}
+    \item angular position;
+    \item angular velocity;
+    \item angular acceleration;
+    \item gravitational torque;
+    \item motor torque;
+    \item generator reaction torque;
+    \item mechanical losses;
+    \item gravitational potential energy;
+    \item rotational kinetic energy;
+    \item flywheel energy;
+    \item electrical input power;
+    \item electrical output power.
+\end{itemize}
+
+The results are evaluated using the governing equations established in
+the mathematical model and the numerical methodology described in the
+simulation chapter.
+
+\subsection{Mechanical Response}
+
+The principal mechanical response is the time evolution of the angular
+position,
+
+\begin{equation}
+\theta(t),
+\end{equation}
+
+and angular velocity,
+
+\begin{equation}
+\omega(t).
+\end{equation}
+
+The angular acceleration is obtained from
+
+\begin{equation}
+\alpha(t)
+=
+\frac{
+\tau_{\mathrm{motor}}(t)
++
+\tau_{\mathrm{grav}}(t)
+-
+\tau_{\mathrm{gen}}(t)
+-
+\tau_{\mathrm{loss}}(t)
+}{
+I_{\mathrm{eq}}
+}.
+\end{equation}
+
+The resulting trajectory provides a direct indication of whether the
+mechanical assembly accelerates, decelerates, or approaches a
+quasi-steady operating condition.
+
+A temporary increase in angular velocity must not, by itself, be
+interpreted as evidence of sustained energy production. The velocity
+response must be considered together with the complete energy balance.
+
+\subsection{Gravitational Torque}
+
+The gravitational torque varies as a function of the instantaneous
+configuration of the mechanism.
+
+The simulated gravitational torque is represented by
+
+\begin{equation}
+\tau_{\mathrm{grav}}(t)
+=
+\tau_{\mathrm{grav}}
+\left(
+\mathbf{q}(t)
+\right).
+\end{equation}
+
+For a cyclic mechanism, the torque may change sign during a complete
+cycle.
+
+The corresponding mechanical power is
+
+\begin{equation}
+P_{\mathrm{grav}}(t)
+=
+\tau_{\mathrm{grav}}(t)\omega(t).
+\end{equation}
+
+Consequently, periods of positive gravitational power may be followed by
+periods of negative gravitational power.
+
+The integrated gravitational contribution over a complete cycle is
+therefore a more meaningful quantity than its instantaneous maximum.
+
+\subsection{Rotational Energy}
+
+The rotational kinetic energy of the equivalent rotating assembly is
+
+\begin{equation}
+E_{\mathrm{rot}}(t)
+=
+\frac{1}{2}
+I_{\mathrm{eq}}
+\omega(t)^2.
+\end{equation}
+
+An increase in rotational kinetic energy corresponds to acceleration of
+the rotating system, while a decrease corresponds to deceleration.
+
+The change in rotational energy between two simulation times is
+
+\begin{equation}
+\Delta E_{\mathrm{rot}}
+=
+E_{\mathrm{rot}}(t_2)
+-
+E_{\mathrm{rot}}(t_1).
+\end{equation}
+
+This quantity is compared with the integrated torque and power
+contributions to verify consistency between the dynamic and energetic
+representations.
+
+\subsection{Flywheel Energy}
+
+The flywheel stores rotational kinetic energy according to
+
+\begin{equation}
+E_{\mathrm{fw}}(t)
+=
+\frac{1}{2}
+I_{\mathrm{fw}}
+\omega_{\mathrm{fw}}(t)^2.
+\end{equation}
+
+During acceleration, the flywheel may absorb mechanical energy.
+
+During deceleration, it may release part of the previously stored
+energy.
+
+The net change in flywheel energy over a complete operating cycle is
+
+\begin{equation}
+\Delta E_{\mathrm{fw}}
+=
+E_{\mathrm{fw}}(t+T_c)
+-
+E_{\mathrm{fw}}(t).
+\end{equation}
+
+If the mechanical state returns to its initial condition,
+
+\begin{equation}
+\Delta E_{\mathrm{fw}}
+\approx 0
+\end{equation}
+
+apart from numerical error and any change intentionally imposed by the
+operating conditions.
+
+The flywheel therefore acts as an energy-storage element rather than an
+independent energy source.
+
+\subsection{Motor Contribution}
+
+The mechanical contribution of the motor is represented by
+
+\begin{equation}
+P_{\mathrm{motor,mech}}
+=
+\tau_{\mathrm{motor}}\omega.
+\end{equation}
+
+The corresponding electrical input is
+
+\begin{equation}
+P_{\mathrm{motor,elec}}
+=
+V_m i_m.
+\end{equation}
+
+The total motor energy supplied during a simulation interval is
+
+\begin{equation}
+E_{\mathrm{motor,in}}
+=
+\int_{t_0}^{t_1}
+P_{\mathrm{motor,elec}}(t)\,dt.
+\end{equation}
+
+This quantity must be included when evaluating the net energy balance
+of the complete machine.
+
+\subsection{Generator Output}
+
+The generator extracts mechanical power according to
+
+\begin{equation}
+P_{\mathrm{gen,mech}}
+=
+\tau_{\mathrm{gen}}\omega.
+\end{equation}
+
+The electrical output power is
+
+\begin{equation}
+P_{\mathrm{gen,elec}}
+=
+V_g i_g.
+\end{equation}
+
+The total electrical energy delivered during a simulation interval is
+
+\begin{equation}
+E_{\mathrm{gen,out}}
+=
+\int_{t_0}^{t_1}
+P_{\mathrm{gen,elec}}(t)\,dt.
+\end{equation}
+
+The generator output must be compared with all external energy supplied
+to the system and not solely with the instantaneous gravitational
+contribution.
+
+\subsection{Mechanical Losses}
+
+Mechanical losses are represented by
+
+\begin{equation}
+\tau_{\mathrm{loss}}
+=
+\tau_{\mathrm{friction}}
++
+\tau_{\mathrm{windage}}
++
+\tau_{\mathrm{bearing}}
++
+\tau_{\mathrm{other}}.
+\end{equation}
+
+The corresponding power loss is
+
+\begin{equation}
+P_{\mathrm{loss}}
+=
+\tau_{\mathrm{loss}}\omega.
+\end{equation}
+
+The cumulative mechanical loss over a simulation interval is
+
+\begin{equation}
+E_{\mathrm{loss}}
+=
+\int_{t_0}^{t_1}
+P_{\mathrm{loss}}(t)\,dt.
+\end{equation}
+
+These losses are expected to reduce the available mechanical energy and
+therefore provide an important constraint on the achievable electrical
+output.
+
+\subsection{Energy Balance}
+
+The principal result used to assess the complete system is the energy
+balance.
+
+The mechanical energy may be represented by
+
+\begin{equation}
+E_{\mathrm{mech}}
+=
+E_{\mathrm{grav}}
++
+E_{\mathrm{rot}}
++
+E_{\mathrm{fw}}.
+\end{equation}
+
+The external and internal energy flows are then compared using
+
+\begin{equation}
+E_{\mathrm{balance}}
+=
+E_{\mathrm{in}}
+-
+E_{\mathrm{out}}
+-
+\Delta E_{\mathrm{stored}}
+-
+E_{\mathrm{loss}}.
+\end{equation}
+
+For a correctly implemented model, the residual should remain close to
+zero within the expected numerical tolerance:
+
+\begin{equation}
+E_{\mathrm{balance}}
+\approx 0.
+\end{equation}
+
+This provides an independent diagnostic of the numerical implementation.
+
+\subsection{Cycle Energy Balance}
+
+For a cyclic operating regime, the most important quantity is the net
+energy balance over a complete cycle.
+
+Let
+
+\begin{equation}
+T_c
+\end{equation}
+
+denote the cycle period.
+
+The net electrical energy balance may be written as
+
+\begin{equation}
+\Delta E_{\mathrm{elec}}
+=
+E_{\mathrm{gen,out}}
+-
+E_{\mathrm{motor,in}}.
+\end{equation}
+
+However, this quantity alone does not constitute the complete energy
+balance because changes in gravitational potential energy, stored
+rotational energy, and losses must also be considered.
+
+The complete cycle balance is therefore
+
+\begin{equation}
+E_{\mathrm{in}}
++
+E_{\mathrm{grav,in}}
+=
+E_{\mathrm{out}}
++
+E_{\mathrm{loss}}
++
+\Delta E_{\mathrm{stored}}.
+\end{equation}
+
+For a periodic steady state in which the mechanical configuration
+returns to its initial state,
+
+\begin{equation}
+\Delta E_{\mathrm{stored}}
+=
+0.
+\end{equation}
+
+The cycle balance then reduces to
+
+\begin{equation}
+E_{\mathrm{in}}
++
+E_{\mathrm{grav,net}}
+=
+E_{\mathrm{out}}
++
+E_{\mathrm{loss}}.
+\end{equation}
+
+If the gravitational system also returns to its initial configuration,
+the net gravitational energy contribution over the cycle is zero:
+
+\begin{equation}
+E_{\mathrm{grav,net}}
+=
+0.
+\end{equation}
+
+The resulting balance becomes
+
+\begin{equation}
+E_{\mathrm{in}}
+=
+E_{\mathrm{out}}
++
+E_{\mathrm{loss}}.
+\end{equation}
+
+This relation provides a fundamental consistency criterion for any
+claimed cyclic operating condition.
+
+\subsection{Numerical Energy Residual}
+
+The numerical energy residual is defined as
+
+\begin{equation}
+R_E(t)
+=
+E_{\mathrm{mech}}(t)
+-
+E_{\mathrm{mech}}(0)
+-
+\int_0^t
+\left[
+P_{\mathrm{motor}}
++
+P_{\mathrm{grav}}
+-
+P_{\mathrm{gen}}
+-
+P_{\mathrm{loss}}
+\right]d\tau.
+\end{equation}
+
+For a sufficiently accurate numerical integration,
+
+\begin{equation}
+R_E(t)
+\rightarrow 0.
+\end{equation}
+
+The residual should be plotted as a function of time.
+
+A persistent or growing residual may indicate one of the following:
+
+\begin{itemize}
+    \item an error in the equations;
+    \item an error in the implementation;
+    \item an incorrect sign convention;
+    \item an inconsistent parameter definition;
+    \item insufficient numerical resolution.
+\end{itemize}
+
+The residual is therefore treated as a validation metric rather than as
+a performance parameter.
+
+\subsection{Angular Momentum Results}
+
+The angular momentum of the equivalent rotating system is
+
+\begin{equation}
+L(t)
+=
+I_{\mathrm{eq}}\omega(t).
+\end{equation}
+
+The numerical derivative is compared with the applied net torque:
+
+\begin{equation}
+\frac{dL}{dt}
+=
+\tau_{\mathrm{net}}.
+\end{equation}
+
+Agreement between these quantities provides an independent validation
+of the mechanical integration.
+
+The comparison is particularly important when the gravitational torque
+varies significantly during a cycle.
+
+\subsection{Parameter Sensitivity}
+
+The sensitivity analysis described previously can be used to determine
+which parameters have the greatest influence on the predicted
+performance.
+
+For a generic output quantity $y$, the normalized sensitivity is
+
+\begin{equation}
+S_p^*
+=
+\frac{p}{y}
+\frac{\partial y}{\partial p}.
+\end{equation}
+
+Parameters with large absolute values of $S_p^*$ have a stronger
+influence on the selected output.
+
+Important candidate parameters include
+
+\begin{itemize}
+    \item mass distribution;
+    \item moment of inertia;
+    \item geometric dimensions;
+    \item friction coefficients;
+    \item windage coefficients;
+    \item motor efficiency;
+    \item generator efficiency;
+    \item initial angular velocity.
+\end{itemize}
+
+Sensitivity results should be used to identify which physical
+measurements would provide the greatest improvement in model accuracy.
+
+\subsection{Numerical Convergence Results}
+
+The numerical solution must be checked for convergence with respect to
+the integration step.
+
+Let the results obtained with three integration steps be
+
+\begin{equation}
+\Delta t,
+\qquad
+\frac{\Delta t}{2},
+\qquad
+\frac{\Delta t}{4}.
+\end{equation}
+
+A representative numerical quantity $y$ is considered converged when
+
+\begin{equation}
+\left|
+y_{\Delta t/2}
+-
+y_{\Delta t/4}
+\right|
+\ll
+\left|
+y_{\Delta t}
+\right|.
+\end{equation}
+
+The precise convergence criterion shall be defined according to the
+accuracy requirements of the corresponding simulation.
+
+\subsection{Interpretation of the Present Results}
+
+The present numerical framework demonstrates how the proposed machine
+can be analysed using standard mechanical and electromechanical
+principles.
+
+The results must nevertheless be interpreted within the limits of the
+model.
+
+In particular, the following observations are not sufficient by
+themselves to demonstrate net energy production:
+
+\begin{itemize}
+    \item an increase in angular velocity;
+    \item a positive instantaneous gravitational torque;
+    \item a positive instantaneous gravitational power;
+    \item a temporary increase in flywheel energy;
+    \item a positive instantaneous generator output.
+\end{itemize}
+
+Each of these quantities represents a local or transient property of
+the system.
+
+The decisive criterion for a cyclic machine is the complete energy
+balance over the relevant operating interval.
+
+\subsection{Current Status of the Results}
+
+At the current stage of the research, the numerical results should be
+regarded as model-dependent predictions.
+
+No numerical result shall be interpreted as experimental confirmation
+unless the corresponding parameter values and measurements have been
+independently established.
+
+The simulation framework provides a basis for progressively replacing
+assumed parameters with measured values.
+
+This distinction between theoretical prediction, numerical simulation,
+and experimental observation is maintained throughout the research.
+
+\subsection{Required Result Figures}
+
+The following figures are recommended for the completed simulation
+campaign:
+
+\begin{enumerate}
+    \item angular position as a function of time;
+    \item angular velocity as a function of time;
+    \item angular acceleration as a function of time;
+    \item gravitational torque as a function of angular position;
+    \item individual torque contributions as a function of time;
+    \item gravitational potential energy as a function of time;
+    \item rotational kinetic energy as a function of time;
+    \item flywheel energy as a function of time;
+    \item motor input power as a function of time;
+    \item generator output power as a function of time;
+    \item cumulative input and output energy;
+    \item total energy residual;
+    \item angular momentum verification;
+    \item parameter sensitivity;
+    \item numerical convergence.
+\end{enumerate}
+
+These figures should be generated directly from the simulation data
+rather than manually constructed.
+
+\subsection{Summary}
+
+The results framework establishes a quantitative basis for evaluating the
+Chas Campbell Gravitational Engine.
+
+The central requirement is that mechanical motion, gravitational
+interaction, energy storage, electrical conversion, and losses be
+considered simultaneously.
+
+The results therefore do not rely on a single performance indicator.
+Instead, the physical interpretation is based on the simultaneous
+verification of torque balance, energy balance, angular momentum,
+numerical convergence, and parameter sensitivity.
+
+The discussion of the physical meaning and limitations of these results
+is presented in the following chapter.
