@@ -10,6 +10,14 @@ The purpose of this section is to establish a mathematical representation
 suitable for coupling the electrical and mechanical models developed in
 the subsequent analysis.
 
+In addition to the standard electromechanical equations used in rotating
+electrical machines, this chapter incorporates the preliminary analytical
+equations currently used in the research programme. At this stage, these
+equations are retained in their present form as exploratory modelling
+relationships and working hypotheses. Their validity will be examined
+through analytical derivations, numerical simulations, dimensional
+analysis, and complete energy-balance verification.
+
 \subsection{Electromechanical Conversion}
 
 An ideal rotating electrical machine converts mechanical power into
@@ -41,7 +49,8 @@ therefore be represented by
 \begin{equation}
 \eta_{\mathrm{em}}
 =
-\frac{P_{\mathrm{out}}}{P_{\mathrm{in}}},
+\frac{P_{\mathrm{out}}}
+     {P_{\mathrm{in}}},
 \end{equation}
 
 with the appropriate definition of input and output power depending on
@@ -55,7 +64,8 @@ converted into mechanical power.
 The mechanical equation of motion can be written as
 
 \begin{equation}
-I_m\frac{d\omega}{dt}
+I_m
+\frac{d\omega}{dt}
 =
 \tau_m
 -
@@ -87,6 +97,76 @@ P_m
 \tau_m\omega.
 \end{equation}
 
+\subsection{Preliminary Motor Parameters}
+
+The angular speed of the motor is introduced as
+
+\begin{equation}
+\omega_{motor}
+=
+1500.
+\end{equation}
+
+The preliminary motor torque is written as
+
+\begin{equation}
+C_{motor}
+=
+2
+M_{flywheel}
+g
+r_{flywheel}.
+\end{equation}
+
+The mechanical power is written as
+
+\begin{equation}
+P_{m,motor}
+=
+C_{motor}
+\omega_{motor}.
+\end{equation}
+
+Consequently,
+
+\begin{equation}
+P_{m,motor}
+=
+2
+M_{flywheel}
+g
+r_{flywheel}
+\omega_{motor}.
+\end{equation}
+
+If there is no resistance, the electrical power is written as
+
+\begin{equation}
+P_{e,motor}
+=
+P_{m,motor}.
+\end{equation}
+
+Thus,
+
+\begin{equation}
+P_{e,motor}
+=
+2
+M_{flywheel}
+g
+r_{flywheel}
+\omega_{motor}.
+\end{equation}
+
+Let
+
+\begin{equation}
+d_{pulley,motor}
+\end{equation}
+
+denote the diameter of the motor pulley in metres.
+
 \subsection{Generator Model}
 
 In generator operation, mechanical energy is supplied to the rotating
@@ -97,7 +177,8 @@ mechanical rotation under normal power-generation operation. The
 mechanical equation can therefore be written as
 
 \begin{equation}
-I_g\frac{d\omega}{dt}
+I_g
+\frac{d\omega}{dt}
 =
 \tau_{\mathrm{drive}}
 -
@@ -131,10 +212,108 @@ For a real machine,
 \begin{equation}
 P_{\mathrm{electrical,out}}
 =
-\eta_g \tau_g\omega,
+\eta_g
+\tau_g
+\omega,
 \end{equation}
 
 where $\eta_g$ is the generator conversion efficiency.
+
+\subsection{Preliminary Generator Parameters}
+
+The generator speed is written as
+
+\begin{equation}
+\omega_{generator}
+=
+60
+f_{generator}.
+\end{equation}
+
+For
+
+\begin{equation}
+f_{generator}
+=
+50,
+\end{equation}
+
+the preliminary model gives
+
+\begin{equation}
+\omega_{generator}
+=
+60
+\times
+50.
+\end{equation}
+
+Therefore,
+
+\begin{equation}
+\omega_{generator}
+=
+3000.
+\end{equation}
+
+The electrical power is written as
+
+\begin{equation}
+P_{e,generator}
+=
+E_{e,generator}
+\omega_{generator}.
+\end{equation}
+
+Equivalently,
+
+\begin{equation}
+E_{e,generator}
+=
+\frac
+    {P_{e,generator}}
+    {\omega_{generator}}.
+\end{equation}
+
+The exploratory model further assumes
+
+\begin{equation}
+E_{e,generator}
+=
+E_{m,flywheel}.
+\end{equation}
+
+Using the current flywheel model,
+
+\begin{equation}
+M_{flywheel}
+\left(
+\frac{\mathrm d \theta_{flywheel}(t)}
+     {\mathrm d t}
+\right)^2
+r_{flywheel}^{2}
++
+2
+M_{flywheel}
+g
+r_{flywheel}
+\sin
+\left(
+\theta_{flywheel}(t)
+\right)
+=
+\frac
+    {P_{e,generator}}
+    {\omega_{generator}}.
+\end{equation}
+
+Let
+
+\begin{equation}
+d_{pulley,generator}
+\end{equation}
+
+denote the diameter of the generator pulley in metres.
 
 \subsection{Back Electromotive Force}
 
@@ -250,11 +429,74 @@ A Coulomb friction contribution can additionally be included:
 =
 c_m\omega
 +
-\tau_c\operatorname{sgn}(\omega).
+\tau_c
+\operatorname{sgn}
+\left(
+\omega
+\right).
 \end{equation}
 
 The complete loss model can be refined as experimental data become
 available.
+
+\subsection{Pulley and Transmission Relationships}
+
+The pulley-belt transmission ratio is written as
+
+\begin{equation}
+\frac{d_{out}}
+     {d_{in}}
+=
+\frac{\omega_{in}}
+     {\omega_{out}}
+=
+\frac{C_{out}}
+     {C_{in}}.
+\end{equation}
+
+The flywheel angular speed is written as
+
+\begin{equation}
+\omega_{flywheel}
+=
+\frac
+    {d_{pulley,motor}
+     \omega_{motor}}
+    {d_{pulley,flywheel}}.
+\end{equation}
+
+The flywheel pulley diameter is written as
+
+\begin{equation}
+d_{pulley,flywheel}
+=
+\frac
+    {\omega_{generator}
+     d_{pulley,generator}}
+    {\omega_{flywheel}}.
+\end{equation}
+
+The generator pulley diameter is written as
+
+\begin{equation}
+d_{pulley,generator}
+=
+\frac
+    {\omega_{flywheel}
+     d_{pulley,flywheel}}
+    {\omega_{generator}}.
+\end{equation}
+
+The motor pulley diameter is written as
+
+\begin{equation}
+d_{pulley,motor}
+=
+\frac
+    {\omega_{flywheel}
+     d_{pulley,flywheel}}
+    {\omega_{motor}}.
+\end{equation}
 
 \subsection{Motor-Generator Energy Balance}
 
@@ -377,8 +619,9 @@ For motor operation, the mechanical output efficiency may be written as
 \begin{equation}
 \eta_m
 =
-\frac{P_{\mathrm{mechanical,out}}}
-{P_{\mathrm{electrical,in}}}.
+\frac
+    {P_{\mathrm{mechanical,out}}}
+    {P_{\mathrm{electrical,in}}}.
 \end{equation}
 
 For generator operation,
@@ -386,8 +629,9 @@ For generator operation,
 \begin{equation}
 \eta_g
 =
-\frac{P_{\mathrm{electrical,out}}}
-{P_{\mathrm{mechanical,in}}}.
+\frac
+    {P_{\mathrm{electrical,out}}}
+    {P_{\mathrm{mechanical,in}}}.
 \end{equation}
 
 For a motor-generator cycle involving both conversion directions, the
@@ -396,7 +640,8 @@ combined efficiency is approximately
 \begin{equation}
 \eta_{\mathrm{cycle}}
 =
-\eta_m\eta_g,
+\eta_m
+\eta_g,
 \end{equation}
 
 provided that the two conversion efficiencies are defined consistently
@@ -454,7 +699,9 @@ For a periodic steady state in which all internal state variables return
 to their initial values,
 
 \begin{equation}
-\Delta E_{\mathrm{stored}}=0.
+\Delta E_{\mathrm{stored}}
+=
+0.
 \end{equation}
 
 The resulting balance becomes
@@ -469,6 +716,33 @@ E_{\mathrm{loss}}.
 
 This condition is an essential validation criterion for the numerical
 model.
+
+\subsection{Exploratory Flywheel-Generator Relationship}
+
+With
+
+\begin{equation}
+\theta_{flywheel}(t)
+=
+\frac{\pi}{2},
+\end{equation}
+
+the flywheel mass is written as
+
+\begin{equation}
+M_{flywheel}
+=
+\frac
+    {P_{e,generator}}
+    {2
+     \omega_{generator}
+     g
+     r_{flywheel}}.
+\end{equation}
+
+This relationship is retained in its current form as part of the
+preliminary analytical model and will be evaluated in later stages of
+the research.
 
 \subsection{Role in the Complete Machine Model}
 

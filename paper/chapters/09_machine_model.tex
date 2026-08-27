@@ -6,6 +6,12 @@ The objective is to establish a coherent system-level representation
 that can subsequently be implemented numerically and evaluated through
 simulation.
 
+The standard system equations and the author's current exploratory
+equations are retained together. The latter are identified as preliminary
+working relationships whose dimensional consistency, physical validity,
+and applicability remain to be evaluated without presupposing net energy
+production.
+
 \subsection{System Architecture}
 
 The machine is considered as a coupled system composed of the following
@@ -75,21 +81,20 @@ coordinate may be written as
 with angular velocity
 
 \begin{equation}
-\omega(t) = \dot{\theta}(t)
+\omega(t)=\dot{\theta}(t)
 \end{equation}
 
 and angular acceleration
 
 \begin{equation}
-\alpha(t) = \dot{\omega}(t).
+\alpha(t)=\dot{\omega}(t).
 \end{equation}
 
 \subsection{Mechanical Dynamics}
 
 The rotational dynamics of the complete mechanical assembly are governed
-by conservation of angular momentum.
-
-For a single equivalent rotational degree of freedom,
+by conservation of angular momentum. For a single equivalent rotational
+degree of freedom,
 
 \begin{equation}
 I_{\mathrm{eq}}\dot{\omega}
@@ -106,11 +111,11 @@ I_{\mathrm{eq}}\dot{\omega}
 where
 
 \begin{align}
-I_{\mathrm{eq}} & : \text{equivalent rotational inertia},\\
-\tau_{\mathrm{motor}} & : \text{motor torque},\\
-\tau_{\mathrm{grav}} & : \text{gravitational torque},\\
-\tau_{\mathrm{gen}} & : \text{generator reaction torque},\\
-\tau_{\mathrm{loss}} & : \text{mechanical loss torque}.
+I_{\mathrm{eq}} &: \text{equivalent rotational inertia},\\
+\tau_{\mathrm{motor}} &: \text{motor torque},\\
+\tau_{\mathrm{grav}} &: \text{gravitational torque},\\
+\tau_{\mathrm{gen}} &: \text{generator reaction torque},\\
+\tau_{\mathrm{loss}} &: \text{mechanical loss torque}.
 \end{align}
 
 The equivalent inertia may include contributions from several rotating
@@ -132,40 +137,25 @@ I_{\mathrm{trans}},
 
 where the individual terms represent the inertia of the principal
 rotating assembly, flywheel, motor rotor, generator rotor, and
-transmission components, respectively.
-
-When transmission ratios are present, the inertias must be referred to
-a common rotational axis before being combined.
+transmission components, respectively. When transmission ratios are
+present, the inertias must be referred to a common rotational axis before
+being combined.
 
 \subsection{Gravitational Contribution}
 
-The gravitational torque is determined by the instantaneous geometry of
-the moving masses.
-
-For a point mass $m_i$ located at position
-
-\begin{equation}
-\mathbf{r}_i(\mathbf{q}),
-\end{equation}
-
+For a point mass $m_i$ located at position $\mathbf{r}_i(\mathbf{q})$,
 the gravitational force is
 
 \begin{equation}
-\mathbf{F}_{g,i}
-=
-m_i\mathbf{g},
+\mathbf{F}_{g,i}=m_i\mathbf{g},
 \end{equation}
 
-where $\mathbf{g}$ denotes the gravitational acceleration vector.
-
-The corresponding torque about the reference axis is
+and the corresponding torque about the reference axis is
 
 \begin{equation}
 \boldsymbol{\tau}_{g,i}
 =
-\mathbf{r}_i
-\times
-\mathbf{F}_{g,i}.
+\mathbf{r}_i\times\mathbf{F}_{g,i}.
 \end{equation}
 
 The total gravitational torque is therefore
@@ -173,137 +163,242 @@ The total gravitational torque is therefore
 \begin{equation}
 \boldsymbol{\tau}_{\mathrm{grav}}
 =
-\sum_i
-\mathbf{r}_i
-\times
-m_i\mathbf{g}.
+\sum_i \mathbf{r}_i\times m_i\mathbf{g}.
 \end{equation}
 
 For a planar rotational model this expression can be reduced to a scalar
-torque about the principal axis.
-
-The gravitational contribution is therefore a function of the machine
-configuration:
+torque about the principal axis. The gravitational contribution is a
+function of the machine configuration:
 
 \begin{equation}
-\tau_{\mathrm{grav}}
-=
-\tau_{\mathrm{grav}}(\mathbf{q}).
+\tau_{\mathrm{grav}}=\tau_{\mathrm{grav}}(\mathbf{q}).
 \end{equation}
 
-This dependence is important because the gravitational torque may vary
-continuously during a complete mechanical cycle.
+\subsection{Preliminary Mechanical Relations}
+
+The tangential component of the resultant forces is written as
+
+\begin{equation}
+F_t=m a_t.
+\end{equation}
+
+The moment of force with respect to the origin is written as
+
+\begin{equation}
+C=F_t r.
+\end{equation}
+
+The tangential acceleration is written as
+
+\begin{equation}
+a_t=r\frac{\mathrm d\omega}{\mathrm dt}.
+\end{equation}
+
+The gravitational potential energy of the simple-pendulum representation
+is written as
+
+\begin{equation}
+E_p=mgr\left(1-\cos(\theta)\right).
+\end{equation}
+
+The kinetic energy is written as
+
+\begin{equation}
+E_c=\frac{1}{2}mV^2
+\end{equation}
+
+and
+
+\begin{equation}
+E_c=\frac{1}{2}m\left(\omega r\right)^2.
+\end{equation}
+
+The mechanical energy is written as
+
+\begin{equation}
+E_m=E_c+E_p
+\end{equation}
+
+and consequently
+
+\begin{equation}
+E_m
+=
+\frac{1}{2}m\left(\omega r\right)^2
++
+mgr\left(1-\cos(\theta)\right).
+\end{equation}
 
 \subsection{Motor Model}
 
 The electric motor provides mechanical torque to the rotating system.
-In the most general representation, its mechanical contribution is
+In the most general representation,
 
 \begin{equation}
 \tau_{\mathrm{motor}}
 =
-\tau_{\mathrm{motor}}(u,\omega,\mathbf{x}_m),
+\tau_{\mathrm{motor}}(u,\omega,\mathbf{x}_m).
 \end{equation}
 
-where $u$ represents the electrical control input and $\mathbf{x}_m$
-represents the internal motor state variables.
-
-For a simplified electromechanical model, the motor may be represented
-by
+For a simplified electromechanical model,
 
 \begin{equation}
-\tau_{\mathrm{motor}}
-=
-K_t i_m,
+\tau_{\mathrm{motor}}=K_t i_m.
 \end{equation}
-
-where $K_t$ is the motor torque constant and $i_m$ is the motor current.
 
 The associated electrical power is
 
 \begin{equation}
-P_{\mathrm{motor}}
-=
-V_m i_m.
+P_{\mathrm{motor}}=V_m i_m.
 \end{equation}
 
 The mechanical power delivered by the motor is
 
 \begin{equation}
-P_{\mathrm{mech,motor}}
-=
-\tau_{\mathrm{motor}}\omega.
+P_{\mathrm{mech,motor}}=\tau_{\mathrm{motor}}\omega.
 \end{equation}
 
 These quantities are not necessarily identical because electrical,
 mechanical, and thermal losses may be present.
 
+\subsection{Preliminary Motor Relations}
+
+The angular speed of the motor in revolutions per minute is introduced as
+
+\begin{equation}
+\omega_{motor}=1500.
+\end{equation}
+
+The motor torque is written as
+
+\begin{equation}
+C_{motor}=2M_{flywheel}g r_{flywheel}.
+\end{equation}
+
+The mechanical power is written as
+
+\begin{equation}
+P_{m,motor}=C_{motor}\omega_{motor}
+\end{equation}
+
+and
+
+\begin{equation}
+P_{m,motor}
+=
+2M_{flywheel}g r_{flywheel}\omega_{motor}.
+\end{equation}
+
+If there is no resistance, the electrical power is written as
+
+\begin{equation}
+P_{e,motor}=P_{m,motor}
+\end{equation}
+
+and therefore
+
+\begin{equation}
+P_{e,motor}
+=
+2M_{flywheel}g r_{flywheel}\omega_{motor}.
+\end{equation}
+
+Let $d_{pulley,motor}$ denote the diameter of the motor pulley in metres.
+
 \subsection{Generator Model}
 
 The generator extracts mechanical power from the rotating system and
-converts it into electrical power.
-
-The mechanical power extracted by the generator is
+converts it into electrical power. The mechanical power extracted is
 
 \begin{equation}
-P_{\mathrm{gen,mech}}
-=
-\tau_{\mathrm{gen}}\omega.
+P_{\mathrm{gen,mech}}=\tau_{\mathrm{gen}}\omega.
 \end{equation}
 
 The electrical output power is
 
 \begin{equation}
-P_{\mathrm{gen,elec}}
-=
-V_g i_g,
+P_{\mathrm{gen,elec}}=V_g i_g.
 \end{equation}
-
-where $V_g$ and $i_g$ are the generator terminal voltage and current.
 
 For an idealized generator,
 
 \begin{equation}
-P_{\mathrm{gen,elec}}
-=
-P_{\mathrm{gen,mech}}.
+P_{\mathrm{gen,elec}}=P_{\mathrm{gen,mech}}.
 \end{equation}
 
-For a realistic machine, conversion losses must be included:
+For a realistic machine,
 
 \begin{equation}
 P_{\mathrm{gen,elec}}
 =
-\eta_{\mathrm{gen}}
-P_{\mathrm{gen,mech}},
+\eta_{\mathrm{gen}}P_{\mathrm{gen,mech}},
 \end{equation}
 
 where
 
 \begin{equation}
-0 < \eta_{\mathrm{gen}} \leq 1
+0<\eta_{\mathrm{gen}}\leq 1
 \end{equation}
 
-is the generator efficiency.
+is the generator efficiency. The generator reaction torque consequently
+represents a load on the mechanical system.
 
-The generator reaction torque consequently represents a load on the
-mechanical system.
+\subsection{Preliminary Generator Relations}
+
+The generator angular speed in revolutions per minute is written as
+
+\begin{equation}
+\omega_{generator}=60f_{generator}.
+\end{equation}
+
+For $f_{generator}=50$,
+
+\begin{equation}
+\omega_{generator}=60\times 50
+\end{equation}
+
+and
+
+\begin{equation}
+\omega_{generator}=3000.
+\end{equation}
+
+The electrical power is written as
+
+\begin{equation}
+P_{e,generator}
+=
+E_{e,generator}\omega_{generator}.
+\end{equation}
+
+Consequently,
+
+\begin{equation}
+E_{e,generator}
+=
+\frac{P_{e,generator}}{\omega_{generator}}.
+\end{equation}
+
+The preliminary model assumes
+
+\begin{equation}
+E_{e,generator}=E_{m,flywheel}.
+\end{equation}
+
+Let $d_{pulley,generator}$ denote the diameter of the generator pulley in
+metres.
 
 \subsection{Flywheel Coupling}
 
-The flywheel acts as an energy-storage element within the mechanical
-system.
-
-Its rotational kinetic energy is
+The conventional rotational kinetic energy of the flywheel is
 
 \begin{equation}
 E_{\mathrm{fw}}
 =
-\frac{1}{2}
-I_{\mathrm{fw}}\omega^2.
+\frac{1}{2}I_{\mathrm{fw}}\omega^2.
 \end{equation}
 
-The rate of change of this stored energy is
+Its rate of change is
 
 \begin{equation}
 \frac{dE_{\mathrm{fw}}}{dt}
@@ -311,21 +406,187 @@ The rate of change of this stored energy is
 I_{\mathrm{fw}}\omega\dot{\omega}.
 \end{equation}
 
-Equivalently, the flywheel exchanges mechanical power according to
+Equivalently,
 
 \begin{equation}
-P_{\mathrm{fw}}
-=
-\tau_{\mathrm{fw}}\omega.
+P_{\mathrm{fw}}=\tau_{\mathrm{fw}}\omega.
 \end{equation}
 
-The flywheel therefore provides a mechanism for temporary storage and
-release of rotational kinetic energy. It does not, by itself, constitute
-a source of net energy.
+The flywheel provides temporary storage and release of rotational kinetic
+energy. It does not, by itself, constitute a source of net energy.
+
+\subsection{Preliminary Flywheel Relations}
+
+The kinetic energy of the flywheel is written as
+
+\begin{equation}
+E_{c,flywheel}
+=
+M_{flywheel}\left(\omega_{flywheel}r_{flywheel}\right)^2.
+\end{equation}
+
+The potential energy of the flywheel is written as
+
+\begin{equation}
+E_{p,flywheel}
+=
+2M_{flywheel}g r_{flywheel}
+\sin\left(\theta_{flywheel}(t)\right).
+\end{equation}
+
+The mechanical energy is written as
+
+\begin{equation}
+E_{m,flywheel}
+=
+M_{flywheel}\left(\omega_{flywheel}r_{flywheel}\right)^2
++
+2M_{flywheel}g r_{flywheel}
+\sin\left(\theta_{flywheel}(t)\right).
+\end{equation}
+
+Using the time derivative of the angular position,
+
+\begin{equation}
+E_{m,flywheel}
+=
+M_{flywheel}
+\left(
+\frac{\mathrm d\theta_{flywheel}(t)}{\mathrm dt}
+\right)^2
+r_{flywheel}^{2}
++
+2M_{flywheel}g r_{flywheel}
+\sin\left(\theta_{flywheel}(t)\right).
+\end{equation}
+
+The current exploratory model assumes
+
+\begin{equation}
+E_{m,flywheel}=constant
+\end{equation}
+
+and
+
+\begin{equation}
+\frac{\mathrm dE_{m,flywheel}}{\mathrm dt}=0.
+\end{equation}
+
+The expanded preliminary relation is
+
+\begin{equation}
+2M_{flywheel}
+\frac{\mathrm d\theta_{flywheel}(t)}{\mathrm dt}
+\frac{\mathrm d^2\theta_{flywheel}(t)}{\mathrm dt^2}
+r_{flywheel}^{2}
++
+2M_{flywheel}g r_{flywheel}
+\frac{\mathrm d\theta_{flywheel}(t)}{\mathrm dt}
+\cos\left(\theta_{flywheel}(t)\right)
+=0.
+\end{equation}
+
+With
+
+\begin{equation}
+\frac{\mathrm d\theta_{flywheel}(t)}{\mathrm dt}\ne 0,
+\end{equation}
+
+the exploratory equation of motion is written as
+
+\begin{equation}
+\frac{\mathrm d^2\theta_{flywheel}(t)}{\mathrm dt^2}
++
+\frac{g}{r_{flywheel}}
+\cos\left(\theta_{flywheel}(t)\right)
+=0.
+\end{equation}
+
+The characteristic angular speed is written as
+
+\begin{equation}
+\omega_{flywheel}=\sqrt{\frac{g}{r_{flywheel}}}.
+\end{equation}
+
+The preliminary flywheel-generator relationship is
+
+\begin{equation}
+M_{flywheel}
+\left(
+\frac{\mathrm d\theta_{flywheel}(t)}{\mathrm dt}
+\right)^2
+r_{flywheel}^{2}
++
+2M_{flywheel}g r_{flywheel}
+\sin\left(\theta_{flywheel}(t)\right)
+=
+\frac{P_{e,generator}}{\omega_{generator}}.
+\end{equation}
+
+\subsection{Transmission Model}
+
+The pulley-belt ratio is written as
+
+\begin{equation}
+\frac{d_{out}}{d_{in}}
+=
+\frac{\omega_{in}}{\omega_{out}}
+=
+\frac{C_{out}}{C_{in}}.
+\end{equation}
+
+The flywheel angular speed is written as
+
+\begin{equation}
+\omega_{flywheel}
+=
+\frac{d_{pulley,motor}\omega_{motor}}
+     {d_{pulley,flywheel}}.
+\end{equation}
+
+The flywheel pulley diameter is written as
+
+\begin{equation}
+d_{pulley,flywheel}
+=
+\frac{\omega_{generator}d_{pulley,generator}}
+     {\omega_{flywheel}}.
+\end{equation}
+
+The generator pulley diameter is written as
+
+\begin{equation}
+d_{pulley,generator}
+=
+\frac{\omega_{flywheel}d_{pulley,flywheel}}
+     {\omega_{generator}}.
+\end{equation}
+
+The motor pulley diameter is written as
+
+\begin{equation}
+d_{pulley,motor}
+=
+\frac{\omega_{flywheel}d_{pulley,flywheel}}
+     {\omega_{motor}}.
+\end{equation}
+
+With
+
+\begin{equation}
+\theta_{flywheel}(t)=\frac{\pi}{2},
+\end{equation}
+
+the flywheel mass is written as
+
+\begin{equation}
+M_{flywheel}
+=
+\frac{P_{e,generator}}
+     {2\omega_{generator}g r_{flywheel}}.
+\end{equation}
 
 \subsection{Loss Model}
-
-A realistic machine model must account for losses.
 
 The total mechanical loss torque may be represented as
 
@@ -344,12 +605,8 @@ The total mechanical loss torque may be represented as
 A simplified viscous-friction model is
 
 \begin{equation}
-\tau_{\mathrm{friction}}
-=
-c\omega,
+\tau_{\mathrm{friction}}=c\omega.
 \end{equation}
-
-where $c$ is an equivalent viscous damping coefficient.
 
 A more general model may include Coulomb friction:
 
@@ -366,9 +623,7 @@ c\omega
 For aerodynamic windage, a quadratic approximation may be used:
 
 \begin{equation}
-\tau_{\mathrm{windage}}
-=
-k_w\omega|\omega|.
+\tau_{\mathrm{windage}}=k_w\omega|\omega|.
 \end{equation}
 
 The parameters of these loss models must ultimately be determined from
@@ -403,9 +658,7 @@ The corresponding angular acceleration is
 \tau_{\mathrm{gen}}
 -
 \tau_{\mathrm{loss}}
-}{
-I_{\mathrm{eq}}
-}.
+}{I_{\mathrm{eq}}}.
 \end{equation}
 
 This equation constitutes the principal mechanical state equation of the
@@ -413,7 +666,7 @@ simplified machine model.
 
 \subsection{Energy Balance}
 
-The total mechanical energy of the system may be expressed as
+The total mechanical energy may be expressed as
 
 \begin{equation}
 E_{\mathrm{mech}}
@@ -422,30 +675,22 @@ E_{\mathrm{grav}}
 +
 E_{\mathrm{rot}}
 +
-E_{\mathrm{fw}},
+E_{\mathrm{fw}}.
 \end{equation}
-
-where $E_{\mathrm{grav}}$ represents gravitational potential energy and
-$E_{\mathrm{rot}}$ and $E_{\mathrm{fw}}$ represent rotational kinetic
-energy contributions.
 
 For a collection of masses,
 
 \begin{equation}
-E_{\mathrm{grav}}
-=
-\sum_i m_i g h_i.
+E_{\mathrm{grav}}=\sum_i m_i g h_i.
 \end{equation}
 
 The rotational kinetic energy is
 
 \begin{equation}
-E_{\mathrm{rot}}
-=
-\frac{1}{2}I_{\mathrm{eq}}\omega^2.
+E_{\mathrm{rot}}=\frac{1}{2}I_{\mathrm{eq}}\omega^2.
 \end{equation}
 
-The general energy balance can then be written as
+The general energy balance is
 
 \begin{equation}
 \frac{dE_{\mathrm{mech}}}{dt}
@@ -459,12 +704,21 @@ P_{\mathrm{gen}}
 P_{\mathrm{loss}}.
 \end{equation}
 
-For a closed cycle, the gravitational potential energy must return to its
-initial value if the mechanical configuration is also restored to its
-initial state. Consequently, the gravitational contribution cannot be
-treated as an unlimited source of net energy.
+For a complete accounting interval,
 
-This energy balance provides an essential consistency condition for the
+\begin{equation}
+E_{\mathrm{in}}
+=
+\Delta E_{\mathrm{stored}}
++
+E_{\mathrm{out}}
++
+E_{\mathrm{loss}}.
+\end{equation}
+
+For a closed cycle, gravitational potential energy must return to its
+initial value if the mechanical configuration is restored to its initial
+state. This energy balance is an essential consistency condition for the
 numerical model.
 
 \subsection{State-Space Representation}
@@ -491,21 +745,15 @@ The general state equation is
 \begin{equation}
 \dot{\mathbf{x}}
 =
-\mathbf{f}
-\left(
-\mathbf{x},
-\mathbf{u},
-\mathbf{p},
-t
-\right),
+\mathbf{f}\left(\mathbf{x},\mathbf{u},\mathbf{p},t\right),
 \end{equation}
 
 where
 
 \begin{align}
-\mathbf{x} & : \text{system state vector},\\
-\mathbf{u} & : \text{control input vector},\\
-\mathbf{p} & : \text{physical parameter vector}.
+\mathbf{x} &: \text{system state vector},\\
+\mathbf{u} &: \text{control input vector},\\
+\mathbf{p} &: \text{physical parameter vector}.
 \end{align}
 
 The output vector may be defined as
@@ -513,49 +761,39 @@ The output vector may be defined as
 \begin{equation}
 \mathbf{y}
 =
-\mathbf{h}
-\left(
-\mathbf{x},
-\mathbf{u},
-\mathbf{p},
-t
-\right),
+\mathbf{h}\left(\mathbf{x},\mathbf{u},\mathbf{p},t\right),
 \end{equation}
 
-and may include measurable quantities such as angular velocity,
-angular acceleration, torque, voltage, current, and electrical power.
+and may include angular velocity, angular acceleration, torque, voltage,
+current, electrical power, stored energy, and dissipated energy.
 
 \subsection{Model Hierarchy}
 
-The machine model is intended to be developed progressively.
+The machine model is intended to be developed progressively:
 
-The first level is an ideal mechanical model containing only masses,
-inertias, geometry, gravity, and applied torques.
-
-The second level introduces mechanical losses and transmission effects.
-
-The third level introduces motor and generator electrical dynamics.
-
-The fourth level introduces experimentally determined parameters,
-measurement uncertainty, and control-system dynamics.
+\begin{itemize}
+    \item an ideal mechanical model containing masses, inertias,
+          geometry, gravity, and applied torques;
+    \item a dissipative mechanical model including losses and
+          transmission effects;
+    \item an electromechanical model including motor and generator
+          electrical dynamics;
+    \item an experimentally informed model including measured parameters,
+          uncertainty, and control-system dynamics.
+\end{itemize}
 
 This hierarchical approach makes it possible to identify the physical
-origin of each predicted effect and prevents unnecessary complexity from
-being introduced before the fundamental mechanical model has been
-validated.
+origin of each predicted effect before additional complexity is added.
 
 \subsection{Model Validation Requirement}
 
 The mathematical model must be validated independently of any desired
-performance outcome.
-
-In particular, numerical simulations shall not be considered evidence of
-physical feasibility unless the underlying equations, parameters,
+performance outcome. Numerical simulations shall not be considered
+evidence of physical feasibility unless the equations, parameters,
 initial conditions, and conservation laws have been independently
 verified.
 
-The following quantities should therefore be monitored during
-simulation:
+The following quantities shall be monitored during simulation:
 
 \begin{itemize}
     \item total mechanical energy;
@@ -566,12 +804,13 @@ simulation:
     \item generator electrical output power;
     \item mechanical losses;
     \item angular momentum;
-    \item instantaneous torque balance.
+    \item instantaneous torque balance;
+    \item cumulative energy-balance residual.
 \end{itemize}
 
 A physically consistent simulation should satisfy the corresponding
-energy and momentum balances within the numerical tolerance of the
-integration method.
+energy and momentum balances within the declared numerical tolerance of
+the integration method.
 
 \subsection{Scope of the Present Model}
 
@@ -583,10 +822,9 @@ Campbell mechanism, the detailed transmission architecture, and the
 electrical characteristics of the motor-generator system must be
 specified separately.
 
-The purpose of the model is therefore to provide a transparent
-mathematical framework in which each proposed mechanism can be tested
-against Newtonian mechanics, rotational dynamics, and conservation of
-energy.
+The purpose of the model is to provide a transparent mathematical
+framework in which each proposed mechanism can be tested against
+Newtonian mechanics, rotational dynamics, and conservation of energy.
 
 Subsequent chapters will use this framework to define the simulation
 methodology, calculate system behaviour under specified initial

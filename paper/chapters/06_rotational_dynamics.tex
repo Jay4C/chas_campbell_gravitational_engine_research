@@ -5,31 +5,92 @@ using classical rigid-body mechanics. This section establishes the
 relationship between applied torque, angular acceleration, rotational
 kinetic energy, and angular momentum.
 
+In addition to the standard equations of rotational mechanics, this
+chapter incorporates the preliminary analytical equations currently used
+in the research programme. At this stage, these relations are retained
+in their present form as working hypotheses and exploratory modelling
+equations. Their validity will be examined through subsequent analytical
+development, numerical simulation, dimensional analysis, and complete
+energy-balance verification.
+
 \subsection{Angular Position and Angular Velocity}
 
 The rotational state of a rigid body is described by its angular position
-$\theta(t)$. The angular velocity is defined as
 
 \begin{equation}
-\omega(t) = \frac{d\theta}{dt}.
+\theta(t).
+\end{equation}
+
+The angular velocity is defined as
+
+\begin{equation}
+\omega(t)
+=
+\frac{d\theta}{dt}.
 \end{equation}
 
 The angular acceleration is therefore
 
 \begin{equation}
-\alpha(t) = \frac{d\omega}{dt}
-          = \frac{d^2\theta}{dt^2}.
+\alpha(t)
+=
+\frac{d\omega}{dt}
+=
+\frac{d^2\theta}{dt^2}.
 \end{equation}
 
 These quantities provide the fundamental kinematic variables used to
 describe the rotating components of the machine.
+
+\subsection{Fundamental Principle of Rotating Dynamics}
+
+The tangential component of the resultant force is written as
+
+\begin{equation}
+F_t
+=
+m a_t.
+\end{equation}
+
+The moment of force with respect to the origin is written as
+
+\begin{equation}
+C
+=
+F_t r.
+\end{equation}
+
+The tangential acceleration is written as
+
+\begin{equation}
+a_t
+=
+r
+\frac{\mathrm d\omega}
+{\mathrm dt}.
+\end{equation}
+
+Combining the previous equations gives
+
+\begin{equation}
+C
+=
+m r^2
+\frac{\mathrm d\omega}
+{\mathrm dt}.
+\end{equation}
+
+These equations provide an initial representation of the rotational
+response of the system.
 
 \subsection{Moment of Inertia}
 
 For a rigid body rotating about a fixed axis, the moment of inertia is
 
 \begin{equation}
-I = \int r^2 \, dm,
+I
+=
+\int r^2 \, dm,
 \end{equation}
 
 where $r$ is the perpendicular distance between an elementary mass
@@ -39,7 +100,9 @@ For a system composed of several rotating components, the total moment
 of inertia can be expressed as
 
 \begin{equation}
-I_{\mathrm{tot}} = \sum_i I_i.
+I_{\mathrm{tot}}
+=
+\sum_i I_i.
 \end{equation}
 
 If individual components rotate at different angular velocities, their
@@ -50,7 +113,9 @@ kinetic energies must instead be considered separately.
 The fundamental equation governing rotational motion is
 
 \begin{equation}
-\sum \tau = I\alpha,
+\sum \tau
+=
+I\alpha,
 \end{equation}
 
 where $\tau$ represents the applied torque.
@@ -76,7 +141,8 @@ other mechanical torques:
 Consequently,
 
 \begin{equation}
-I_{\mathrm{tot}}\alpha
+I_{\mathrm{tot}}
+\alpha
 =
 \tau_{\mathrm{net}}.
 \end{equation}
@@ -89,7 +155,9 @@ subsequent machine model.
 When a mass $m$ is subjected to gravity, the gravitational force is
 
 \begin{equation}
-F_g = mg,
+F_g
+=
+mg,
 \end{equation}
 
 where $g$ denotes the local gravitational acceleration.
@@ -100,7 +168,9 @@ by a vector $\mathbf{r}$, the gravitational torque is
 \begin{equation}
 \boldsymbol{\tau}_{\mathrm{grav}}
 =
-\mathbf{r} \times m\mathbf{g}.
+\mathbf{r}
+\times
+m\mathbf{g}.
 \end{equation}
 
 For planar motion, the corresponding scalar torque may be written as
@@ -116,6 +186,76 @@ with the sign determined by the chosen angular convention.
 The gravitational torque is therefore dependent on both the geometry of
 the mechanism and its instantaneous angular position.
 
+\subsection{Simple Pendulum Rotational Energy}
+
+The gravitational potential energy is written as
+
+\begin{equation}
+E_p
+=
+m g r
+\left(
+1-\cos(\theta)
+\right).
+\end{equation}
+
+The kinetic energy is written as
+
+\begin{equation}
+E_c
+=
+\frac{1}{2}
+m
+V^2.
+\end{equation}
+
+Using
+
+\begin{equation}
+V
+=
+\omega r,
+\end{equation}
+
+one obtains
+
+\begin{equation}
+E_c
+=
+\frac{1}{2}
+m
+\left(
+\omega r
+\right)^2.
+\end{equation}
+
+The total mechanical energy is written as
+
+\begin{equation}
+E_m
+=
+E_c
++
+E_p.
+\end{equation}
+
+Therefore,
+
+\begin{equation}
+E_m
+=
+\frac{1}{2}
+m
+\left(
+\omega r
+\right)^2
++
+m g r
+\left(
+1-\cos(\theta)
+\right).
+\end{equation}
+
 \subsection{Rotational Kinetic Energy}
 
 The kinetic energy associated with a rotating rigid body is
@@ -123,7 +263,9 @@ The kinetic energy associated with a rotating rigid body is
 \begin{equation}
 E_{\mathrm{rot}}
 =
-\frac{1}{2}I\omega^2.
+\frac{1}{2}
+I
+\omega^2.
 \end{equation}
 
 For multiple rotating bodies,
@@ -131,7 +273,10 @@ For multiple rotating bodies,
 \begin{equation}
 E_{\mathrm{rot,tot}}
 =
-\sum_i \frac{1}{2}I_i\omega_i^2.
+\sum_i
+\frac{1}{2}
+I_i
+\omega_i^2.
 \end{equation}
 
 This quantity is important when analysing energy storage in rotating
@@ -151,18 +296,228 @@ Using the rotational equation of motion,
 \begin{equation}
 P_{\mathrm{rot}}
 =
-\tau\omega.
+\tau \omega.
 \end{equation}
 
 This relationship provides a direct connection between torque,
 angular velocity, and mechanical power.
+
+\subsection{Preliminary Flywheel Model}
+
+The flywheel is represented by
+
+\begin{equation}
+M_{flywheel},
+\end{equation}
+
+\begin{equation}
+r_{flywheel},
+\end{equation}
+
+and
+
+\begin{equation}
+\theta_{flywheel}(t).
+\end{equation}
+
+The angular velocity of the flywheel is
+
+\begin{equation}
+\omega_{flywheel}
+=
+\frac{\mathrm d\theta_{flywheel}(t)}
+{\mathrm dt}.
+\end{equation}
+
+The kinetic energy of the flywheel is written as
+
+\begin{equation}
+E_{c,flywheel}
+=
+M_{flywheel}
+\left(
+\omega_{flywheel}
+r_{flywheel}
+\right)^2.
+\end{equation}
+
+The gravitational potential energy is written as
+
+\begin{equation}
+E_{p,flywheel}
+=
+2
+M_{flywheel}
+g
+r_{flywheel}
+\sin
+\left(
+\theta_{flywheel}(t)
+\right).
+\end{equation}
+
+The mechanical energy of the flywheel is written as
+
+\begin{equation}
+E_{m,flywheel}
+=
+M_{flywheel}
+\left(
+\omega_{flywheel}
+r_{flywheel}
+\right)^2
++
+2
+M_{flywheel}
+g
+r_{flywheel}
+\sin
+\left(
+\theta_{flywheel}(t)
+\right).
+\end{equation}
+
+Using
+
+\begin{equation}
+\omega_{flywheel}
+=
+\frac{\mathrm d\theta_{flywheel}(t)}
+{\mathrm dt},
+\end{equation}
+
+the mechanical energy becomes
+
+\begin{equation}
+E_{m,flywheel}
+=
+M_{flywheel}
+\left(
+\frac{\mathrm d\theta_{flywheel}(t)}
+{\mathrm dt}
+\right)^2
+r_{flywheel}^{2}
++
+2
+M_{flywheel}
+g
+r_{flywheel}
+\sin
+\left(
+\theta_{flywheel}(t)
+\right).
+\end{equation}
+
+The exploratory model assumes
+
+\begin{equation}
+E_{m,flywheel}
+=
+constant.
+\end{equation}
+
+Consequently,
+
+\begin{equation}
+\frac{\mathrm dE_{m,flywheel}}
+{\mathrm dt}
+=
+0.
+\end{equation}
+
+Differentiating the previous expression gives
+
+\begin{equation}
+\frac{\mathrm dE_{m,flywheel}}
+{\mathrm dt}
+=
+2
+M_{flywheel}
+\frac{\mathrm d\theta_{flywheel}(t)}
+{\mathrm dt}
+\frac{\mathrm d^2\theta_{flywheel}(t)}
+{\mathrm dt^2}
+r_{flywheel}^{2}
++
+2
+M_{flywheel}
+g
+r_{flywheel}
+\cos
+\left(
+\theta_{flywheel}(t)
+\right).
+\end{equation}
+
+The expanded equation is written as
+
+\begin{equation}
+2
+M_{flywheel}
+\frac{\mathrm d\theta_{flywheel}(t)}
+{\mathrm dt}
+\frac{\mathrm d^2\theta_{flywheel}(t)}
+{\mathrm dt^2}
+r_{flywheel}^{2}
++
+2
+M_{flywheel}
+g
+r_{flywheel}
+\frac{\mathrm d\theta_{flywheel}(t)}
+{\mathrm dt}
+\cos
+\left(
+\theta_{flywheel}(t)
+\right)
+=
+0.
+\end{equation}
+
+Assuming
+
+\begin{equation}
+\frac{\mathrm d\theta_{flywheel}(t)}
+{\mathrm dt}
+\neq
+0,
+\end{equation}
+
+the exploratory equation of motion is written as
+
+\begin{equation}
+\frac{\mathrm d^2\theta_{flywheel}(t)}
+{\mathrm dt^2}
++
+\frac{g}
+{r_{flywheel}}
+\cos
+\left(
+\theta_{flywheel}(t)
+\right)
+=
+0.
+\end{equation}
+
+The characteristic angular velocity is introduced as
+
+\begin{equation}
+\omega_{flywheel}
+=
+\sqrt{
+\frac{g}
+{r_{flywheel}}
+}.
+\end{equation}
 
 \subsection{Angular Momentum}
 
 The angular momentum of a rigid body rotating about a fixed axis is
 
 \begin{equation}
-L = I\omega.
+L
+=
+I\omega.
 \end{equation}
 
 The corresponding dynamic equation is
@@ -178,7 +533,8 @@ For constant moment of inertia,
 \begin{equation}
 \tau_{\mathrm{net}}
 =
-I\frac{d\omega}{dt}.
+I
+\frac{d\omega}{dt}.
 \end{equation}
 
 If the moment of inertia varies with time, the more general expression is
@@ -186,9 +542,11 @@ If the moment of inertia varies with time, the more general expression is
 \begin{equation}
 \tau_{\mathrm{net}}
 =
-I\frac{d\omega}{dt}
+I
+\frac{d\omega}{dt}
 +
-\omega\frac{dI}{dt}.
+\omega
+\frac{dI}{dt}.
 \end{equation}
 
 The latter formulation may become relevant if the proposed mechanism
@@ -214,7 +572,11 @@ A more general model may include Coulomb friction:
 =
 c\omega
 +
-\tau_c\,\operatorname{sgn}(\omega),
+\tau_c\,
+\operatorname{sgn}
+\left(
+\omega
+\right),
 \end{equation}
 
 where $\tau_c$ represents the Coulomb friction torque.
@@ -222,12 +584,63 @@ where $\tau_c$ represents the Coulomb friction torque.
 The inclusion of these terms is necessary when comparing an ideal
 theoretical model with a physically realizable machine.
 
+\subsection{Motor and Generator Rotational Quantities}
+
+The motor power is written as
+
+\begin{equation}
+P_{motor}
+=
+C_{motor}
+\omega_{motor}.
+\end{equation}
+
+The generator rotational speed is introduced as
+
+\begin{equation}
+\omega_{generator}
+=
+60
+f_{generator}.
+\end{equation}
+
+For
+
+\begin{equation}
+f_{generator}
+=
+50,
+\end{equation}
+
+one obtains
+
+\begin{equation}
+\omega_{generator}
+=
+3000.
+\end{equation}
+
+The pulley-belt transmission ratio is written as
+
+\begin{equation}
+\frac{d_{out}}
+     {d_{in}}
+=
+\frac{\omega_{in}}
+     {\omega_{out}}
+=
+\frac{C_{out}}
+     {C_{in}}.
+\end{equation}
+
 \subsection{Rotational Power Balance}
 
 The instantaneous mechanical power associated with a torque is
 
 \begin{equation}
-P = \tau\omega.
+P
+=
+\tau\omega.
 \end{equation}
 
 Accordingly, the rotational power balance can be expressed in the form
@@ -241,7 +654,7 @@ P_{\mathrm{motor}}
 -
 P_{\mathrm{generator}}
 -
-P_{\mathrm{loss}},
+P_{\mathrm{loss}}.
 \end{equation}
 
 where each term represents the instantaneous mechanical power associated
@@ -269,12 +682,14 @@ For a periodic steady state with period $T$, the angular velocity must
 satisfy
 
 \begin{equation}
-\omega(t+T)=\omega(t).
+\omega(t+T)
+=
+\omega(t).
 \end{equation}
 
 Likewise, the mechanical state of the complete system must return to its
-initial state after one complete cycle, subject to any explicitly defined
-external energy or mass exchanges.
+initial state after one complete cycle, subject to any explicitly
+defined external energy or mass exchanges.
 
 The net mechanical work performed over one cycle is
 
@@ -282,14 +697,17 @@ The net mechanical work performed over one cycle is
 W_{\mathrm{cycle}}
 =
 \int_0^T
-\tau_{\mathrm{net}}(t)\,
-\omega(t)\,dt.
+\tau_{\mathrm{net}}(t)
+\omega(t)\,
+dt.
 \end{equation}
 
 Since
 
 \begin{equation}
-P(t)=\tau(t)\omega(t),
+P(t)
+=
+\tau(t)\omega(t),
 \end{equation}
 
 the cycle work may equivalently be written as
@@ -297,7 +715,9 @@ the cycle work may equivalently be written as
 \begin{equation}
 W_{\mathrm{cycle}}
 =
-\int_0^T P(t)\,dt.
+\int_0^T
+P(t)\,
+dt.
 \end{equation}
 
 This cycle-integrated formulation will be used later to distinguish

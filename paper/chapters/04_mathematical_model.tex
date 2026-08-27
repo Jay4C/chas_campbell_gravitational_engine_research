@@ -252,8 +252,7 @@ For several rotating components,
 \begin{equation}
     T_{\mathrm{rot}}
     =
-    \sum_j
-    \frac{1}{2}I_j\omega_j^2.
+    \sum_j \frac{1}{2}I_j\omega_j^2.
 \end{equation}
 
 The total rotational kinetic energy therefore depends on both the
@@ -275,8 +274,7 @@ For several translating masses,
 \begin{equation}
     T_{\mathrm{trans}}
     =
-    \sum_i
-    \frac{1}{2}m_i v_i^2.
+    \sum_i \frac{1}{2}m_i v_i^2.
 \end{equation}
 
 The total mechanical kinetic energy can consequently be written as
@@ -473,15 +471,399 @@ For systems involving gears or other transmission ratios, the
 individual inertias must instead be referred to a common shaft using
 the appropriate kinematic transformation.
 
-\subsection{Dissipative Effects}
+\subsection{Preliminary Analytical Model}
 
-A first-order representation of rotational friction may be expressed
-as
+The following equations constitute an initial analytical framework
+proposed for the investigation of the Chas Campbell Gravitational
+Engine. At this stage of the research, these equations are introduced
+as working hypotheses and exploratory relationships. They are retained
+in their initial form so that their physical validity, dimensional
+consistency, and applicability can be assessed in subsequent chapters.
+
+\subsubsection{Fundamental Principle of Rotating Dynamics}
+
+The tangential component of the resultant forces is written as
 
 \begin{equation}
-    \tau_{\mathrm{loss}}
+    F_t = m a_t.
+\end{equation}
+
+The moment of force with respect to the origin is written as
+
+\begin{equation}
+    C = F_t r.
+\end{equation}
+
+The tangential acceleration is written as
+
+\begin{equation}
+    a_t = r \frac{\mathrm{d}\omega}{\mathrm{d}t}.
+\end{equation}
+
+\subsubsection{Gravitational Energy of a Simple Pendulum}
+
+The gravitational potential energy of the simple pendulum is written as
+
+\begin{equation}
+    E_p = m g r \left(1-\cos(\theta)\right).
+\end{equation}
+
+\subsubsection{Kinetic Energy of a Simple Pendulum}
+
+The kinetic energy is written as
+
+\begin{equation}
+    E_c = \frac{1}{2}mV^2.
+\end{equation}
+
+Using $V=\omega r$, this expression is written as
+
+\begin{equation}
+    E_c = \frac{1}{2}m\left(\omega r\right)^2.
+\end{equation}
+
+\subsubsection{Energy Conservation of a Simple Pendulum}
+
+The mechanical energy of the system is written as
+
+\begin{equation}
+    E_m = E_c + E_p.
+\end{equation}
+
+Consequently,
+
+\begin{equation}
+    E_m
     =
-    b\omega,
+    \frac{1}{2}m\left(\omega r\right)^2
+    +
+    m g r\left(1-\cos(\theta)\right).
+\end{equation}
+
+\subsubsection{Engine Torque and Power}
+
+The motor power is written as
+
+\begin{equation}
+    P_{motor} = C_{motor}\omega_{motor}.
+\end{equation}
+
+\subsubsection{Pulley--Belt Ratio}
+
+The pulley-belt or drive ratio is written as
+
+\begin{equation}
+    \frac{d_{out}}{d_{in}}
+    =
+    \frac{\omega_{in}}{\omega_{out}}
+    =
+    \frac{C_{out}}{C_{in}}.
+\end{equation}
+
+\subsubsection{Preliminary Flywheel Energy Model}
+
+The kinetic energy of the flywheel is written as
+
+\begin{equation}
+    E_{c,flywheel}
+    =
+    M_{flywheel}
+    \left(\omega_{flywheel}r_{flywheel}\right)^2.
+\end{equation}
+
+The potential energy of the flywheel is written as
+
+\begin{equation}
+    E_{p,flywheel}
+    =
+    2M_{flywheel}g r_{flywheel}
+    \sin\left(\theta_{flywheel}(t)\right).
+\end{equation}
+
+The mechanical energy of the flywheel is written as
+
+\begin{equation}
+    E_{m,flywheel}
+    =
+    M_{flywheel}
+    \left(\omega_{flywheel}r_{flywheel}\right)^2
+    +
+    2M_{flywheel}g r_{flywheel}
+    \sin\left(\theta_{flywheel}(t)\right).
+\end{equation}
+
+Using the time derivative of the angular position gives
+
+\begin{equation}
+    E_{m,flywheel}
+    =
+    M_{flywheel}
+    \left(
+        \frac{\mathrm{d}\theta_{flywheel}(t)}{\mathrm{d}t}
+        r_{flywheel}
+    \right)^2
+    +
+    2M_{flywheel}g r_{flywheel}
+    \sin\left(\theta_{flywheel}(t)\right).
+\end{equation}
+
+Equivalently,
+
+\begin{equation}
+    E_{m,flywheel}
+    =
+    M_{flywheel}
+    \left(
+        \frac{\mathrm{d}\theta_{flywheel}(t)}{\mathrm{d}t}
+    \right)^2
+    r_{flywheel}^2
+    +
+    2M_{flywheel}g r_{flywheel}
+    \sin\left(\theta_{flywheel}(t)\right).
+\end{equation}
+
+The exploratory model assumes
+
+\begin{equation}
+    E_{m,flywheel} = \mathrm{constant}.
+\end{equation}
+
+Therefore,
+
+\begin{equation}
+    \frac{\mathrm{d}E_{m,flywheel}}{\mathrm{d}t}=0.
+\end{equation}
+
+The initial derivative is written as
+
+\begin{equation}
+    \frac{\mathrm{d}E_{m,flywheel}}{\mathrm{d}t}
+    =
+    2M_{flywheel}
+    \frac{\mathrm{d}\theta_{flywheel}(t)}{\mathrm{d}t}
+    \frac{\mathrm{d}^2\theta_{flywheel}(t)}{\mathrm{d}t^2}
+    r_{flywheel}^2
+    +
+    2M_{flywheel}g r_{flywheel}
+    \cos\left(\theta_{flywheel}(t)\right).
+\end{equation}
+
+The expanded expression is written as
+
+\begin{equation}
+    2M_{flywheel}
+    \frac{\mathrm{d}\theta_{flywheel}(t)}{\mathrm{d}t}
+    \frac{\mathrm{d}^2\theta_{flywheel}(t)}{\mathrm{d}t^2}
+    r_{flywheel}^2
+    +
+    2M_{flywheel}g r_{flywheel}
+    \frac{\mathrm{d}\theta_{flywheel}(t)}{\mathrm{d}t}
+    \cos\left(\theta_{flywheel}(t)\right)
+    =0.
+\end{equation}
+
+With
+
+\begin{equation}
+    \frac{\mathrm{d}\theta_{flywheel}(t)}{\mathrm{d}t}\ne 0,
+\end{equation}
+
+the exploratory equation of motion is written as
+
+\begin{equation}
+    \frac{\mathrm{d}^2\theta_{flywheel}(t)}{\mathrm{d}t^2}
+    +
+    \frac{g}{r_{flywheel}}
+    \cos\left(\theta_{flywheel}(t)\right)
+    =0.
+\end{equation}
+
+The characteristic angular speed is written as
+
+\begin{equation}
+    \omega_{flywheel}
+    =
+    \sqrt{\frac{g}{r_{flywheel}}}.
+\end{equation}
+
+\subsubsection{Preliminary Motor Parameters}
+
+The angular speed of the motor in revolutions per minute is introduced as
+
+\begin{equation}
+    \omega_{motor}=1500.
+\end{equation}
+
+The motor torque is written as
+
+\begin{equation}
+    C_{motor}
+    =
+    2M_{flywheel}g r_{flywheel}.
+\end{equation}
+
+The mechanical power is written as
+
+\begin{equation}
+    P_{m,motor}
+    =
+    C_{motor}\omega_{motor}.
+\end{equation}
+
+Consequently,
+
+\begin{equation}
+    P_{m,motor}
+    =
+    2M_{flywheel}g r_{flywheel}\omega_{motor}.
+\end{equation}
+
+If there is no resistance, the electrical power is written as
+
+\begin{equation}
+    P_{e,motor}=P_{m,motor},
+\end{equation}
+
+and therefore
+
+\begin{equation}
+    P_{e,motor}
+    =
+    2M_{flywheel}g r_{flywheel}\omega_{motor}.
+\end{equation}
+
+Let
+
+\begin{equation}
+    d_{pulley,motor}
+\end{equation}
+
+denote the diameter of the motor pulley in metres.
+
+\subsubsection{Preliminary Electrical Generator Parameters}
+
+The angular speed of the generator in revolutions per minute is written as
+
+\begin{equation}
+    \omega_{generator}=60f_{generator}.
+\end{equation}
+
+For $f_{generator}=50$, this gives
+
+\begin{equation}
+    \omega_{generator}=60\times 50
+\end{equation}
+
+and
+
+\begin{equation}
+    \omega_{generator}=3000.
+\end{equation}
+
+The electrical power is written as
+
+\begin{equation}
+    P_{e,generator}
+    =
+    E_{e,generator}\omega_{generator}.
+\end{equation}
+
+Consequently,
+
+\begin{equation}
+    E_{e,generator}
+    =
+    \frac{P_{e,generator}}{\omega_{generator}}.
+\end{equation}
+
+The preliminary model further assumes
+
+\begin{equation}
+    E_{e,generator}=E_{m,flywheel}.
+\end{equation}
+
+Thus,
+
+\begin{equation}
+    M_{flywheel}
+    \left(
+        \frac{\mathrm{d}\theta_{flywheel}(t)}{\mathrm{d}t}
+    \right)^2
+    r_{flywheel}^2
+    +
+    2M_{flywheel}g r_{flywheel}
+    \sin\left(\theta_{flywheel}(t)\right)
+    =
+    \frac{P_{e,generator}}{\omega_{generator}}.
+\end{equation}
+
+Let
+
+\begin{equation}
+    d_{pulley,generator}
+\end{equation}
+
+denote the diameter of the generator pulley in metres.
+
+\subsubsection{Preliminary Flywheel and Pulley Parameters}
+
+The angular speed of the flywheel in revolutions per minute is written as
+
+\begin{equation}
+    \omega_{flywheel}
+    =
+    \frac{d_{pulley,motor}\omega_{motor}}
+    {d_{pulley,flywheel}}.
+\end{equation}
+
+The pulley diameter of the flywheel is written as
+
+\begin{equation}
+    d_{pulley,flywheel}
+    =
+    \frac{\omega_{generator}d_{pulley,generator}}
+    {\omega_{flywheel}}.
+\end{equation}
+
+The generator pulley diameter is written as
+
+\begin{equation}
+    d_{pulley,generator}
+    =
+    \frac{\omega_{flywheel}d_{pulley,flywheel}}
+    {\omega_{generator}}.
+\end{equation}
+
+The motor pulley diameter is written as
+
+\begin{equation}
+    d_{pulley,motor}
+    =
+    \frac{\omega_{flywheel}d_{pulley,flywheel}}
+    {\omega_{motor}}.
+\end{equation}
+
+With
+
+\begin{equation}
+    \theta_{flywheel}(t)=\frac{\pi}{2},
+\end{equation}
+
+the flywheel mass is written as
+
+\begin{equation}
+    M_{flywheel}
+    =
+    \frac{P_{e,generator}}
+    {2\omega_{generator}g r_{flywheel}}.
+\end{equation}
+
+\subsection{Dissipative Effects}
+
+A first-order representation of rotational friction may be expressed as
+
+\begin{equation}
+    \tau_{\mathrm{loss}}=b\omega,
 \end{equation}
 
 where $b$ is a viscous friction coefficient.
@@ -518,9 +900,7 @@ For a generalized mechanical system, the equations of motion can be
 formulated using the Lagrangian
 
 \begin{equation}
-    \mathcal{L}
-    =
-    T-U,
+    \mathcal{L}=T-U,
 \end{equation}
 
 where $T$ is the total kinetic energy and $U$ is the total potential
@@ -610,7 +990,7 @@ For a cyclic operation in which the machine returns to the same
 mechanical state,
 
 \begin{equation}
-    \Delta E_{\mathrm{stored}} = 0.
+    \Delta E_{\mathrm{stored}}=0.
 \end{equation}
 
 Consequently, the net energy available for external output over a

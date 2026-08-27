@@ -5,24 +5,39 @@ proposed gravitational engine. Its primary function in the theoretical
 model is to store and release rotational kinetic energy while maintaining
 a defined angular state.
 
+In addition to the standard rigid-body flywheel representation, this
+chapter incorporates the preliminary analytical equations currently used
+within the research project. These equations are retained in their
+present form as working hypotheses and exploratory model relationships.
+Their physical validity and applicability will be examined in subsequent
+chapters through analytical derivations, numerical simulations, and
+complete energy-balance verification.
+
 \subsection{Flywheel Geometry}
 
 For a rigid flywheel rotating about a fixed axis, the moment of inertia is
 
 \begin{equation}
-I_f = \int r^2 \, dm.
+I_f
+=
+\int r^2 \, dm.
 \end{equation}
 
 For an ideal thin ring of mass $M_f$ and radius $R_f$,
 
 \begin{equation}
-I_f = M_f R_f^2.
+I_f
+=
+M_f R_f^2.
 \end{equation}
 
 For a uniform solid disk,
 
 \begin{equation}
-I_f = \frac{1}{2}M_f R_f^2.
+I_f
+=
+\frac{1}{2}
+M_f R_f^2.
 \end{equation}
 
 The actual value of $I_f$ must be determined from the geometry and mass
@@ -30,13 +45,19 @@ distribution of the physical flywheel.
 
 \subsection{Angular State}
 
-The angular position of the flywheel is denoted by $\theta_f(t)$.
+The angular position of the flywheel is denoted by
+
+\begin{equation}
+\theta_f(t).
+\end{equation}
+
 Its angular velocity is
 
 \begin{equation}
 \omega_f(t)
 =
-\frac{d\theta_f}{dt},
+\frac{d\theta_f}
+     {dt},
 \end{equation}
 
 and its angular acceleration is
@@ -44,14 +65,17 @@ and its angular acceleration is
 \begin{equation}
 \alpha_f(t)
 =
-\frac{d\omega_f}{dt}.
+\frac{d\omega_f}
+     {dt}.
 \end{equation}
 
 For a flywheel with constant moment of inertia, the rotational equation
 of motion is
 
 \begin{equation}
-I_f \frac{d\omega_f}{dt}
+I_f
+\frac{d\omega_f}
+     {dt}
 =
 \tau_f,
 \end{equation}
@@ -65,7 +89,9 @@ The rotational kinetic energy stored in the flywheel is
 \begin{equation}
 E_f
 =
-\frac{1}{2}I_f\omega_f^2.
+\frac{1}{2}
+I_f
+\omega_f^2.
 \end{equation}
 
 This equation is fundamental to the flywheel model because it establishes
@@ -77,15 +103,266 @@ The change in stored energy between two angular velocities is
 \begin{equation}
 \Delta E_f
 =
-\frac{1}{2}I_f
+\frac{1}{2}
+I_f
 \left(
-\omega_{f,2}^2-\omega_{f,1}^2
+\omega_{f,2}^2
+-
+\omega_{f,1}^2
 \right).
 \end{equation}
 
 An increase in flywheel speed therefore corresponds to an increase in
 stored mechanical energy, while a decrease in speed releases previously
 stored energy.
+
+\subsection{Preliminary Flywheel Parameters}
+
+The exploratory flywheel model introduces the following parameters.
+
+The flywheel mass is
+
+\begin{equation}
+M_{flywheel}.
+\end{equation}
+
+The flywheel radius is
+
+\begin{equation}
+r_{flywheel}.
+\end{equation}
+
+The angular position is
+
+\begin{equation}
+\theta_{flywheel}(t).
+\end{equation}
+
+The angular velocity is
+
+\begin{equation}
+\omega_{flywheel}
+=
+\frac{\mathrm d\theta_{flywheel}(t)}
+     {\mathrm dt}.
+\end{equation}
+
+\subsection{Preliminary Flywheel Kinetic Energy}
+
+The kinetic energy of the flywheel is written as
+
+\begin{equation}
+E_{c,flywheel}
+=
+M_{flywheel}
+\left(
+\omega_{flywheel}
+r_{flywheel}
+\right)^2.
+\end{equation}
+
+This expression is retained in its current form as part of the
+preliminary analytical model.
+
+\subsection{Preliminary Flywheel Potential Energy}
+
+The gravitational potential energy is written as
+
+\begin{equation}
+E_{p,flywheel}
+=
+2
+M_{flywheel}
+g
+r_{flywheel}
+\sin
+\left(
+\theta_{flywheel}(t)
+\right).
+\end{equation}
+
+This relation is currently used as the preliminary gravitational-energy
+representation associated with the flywheel.
+
+\subsection{Preliminary Flywheel Mechanical Energy}
+
+The total mechanical energy is written as
+
+\begin{equation}
+E_{m,flywheel}
+=
+M_{flywheel}
+\left(
+\omega_{flywheel}
+r_{flywheel}
+\right)^2
++
+2
+M_{flywheel}
+g
+r_{flywheel}
+\sin
+\left(
+\theta_{flywheel}(t)
+\right).
+\end{equation}
+
+Using
+
+\begin{equation}
+\omega_{flywheel}
+=
+\frac{\mathrm d\theta_{flywheel}(t)}
+     {\mathrm dt},
+\end{equation}
+
+the mechanical energy can be written as
+
+\begin{equation}
+E_{m,flywheel}
+=
+M_{flywheel}
+\left(
+\frac{\mathrm d\theta_{flywheel}(t)}
+     {\mathrm dt}
+r_{flywheel}
+\right)^2
++
+2
+M_{flywheel}
+g
+r_{flywheel}
+\sin
+\left(
+\theta_{flywheel}(t)
+\right).
+\end{equation}
+
+or
+
+\begin{equation}
+E_{m,flywheel}
+=
+M_{flywheel}
+\left(
+\frac{\mathrm d\theta_{flywheel}(t)}
+     {\mathrm dt}
+\right)^2
+r_{flywheel}^{2}
++
+2
+M_{flywheel}
+g
+r_{flywheel}
+\sin
+\left(
+\theta_{flywheel}(t)
+\right).
+\end{equation}
+
+\subsection{Preliminary Conservation Assumption}
+
+The exploratory model assumes
+
+\begin{equation}
+E_{m,flywheel}
+=
+constant.
+\end{equation}
+
+Consequently,
+
+\begin{equation}
+\frac{\mathrm dE_{m,flywheel}}
+     {\mathrm dt}
+=
+0.
+\end{equation}
+
+Differentiating the previous expression gives
+
+\begin{equation}
+\frac{\mathrm dE_{m,flywheel}}
+     {\mathrm dt}
+=
+2
+M_{flywheel}
+\frac{\mathrm d\theta_{flywheel}(t)}
+     {\mathrm dt}
+\frac{\mathrm d^{2}\theta_{flywheel}(t)}
+     {\mathrm dt^{2}}
+r_{flywheel}^{2}
++
+2
+M_{flywheel}
+g
+r_{flywheel}
+\cos
+\left(
+\theta_{flywheel}(t)
+\right).
+\end{equation}
+
+The expanded expression is written as
+
+\begin{equation}
+2
+M_{flywheel}
+\frac{\mathrm d\theta_{flywheel}(t)}
+     {\mathrm dt}
+\frac{\mathrm d^{2}\theta_{flywheel}(t)}
+     {\mathrm dt^{2}}
+r_{flywheel}^{2}
++
+2
+M_{flywheel}
+g
+r_{flywheel}
+\frac{\mathrm d\theta_{flywheel}(t)}
+     {\mathrm dt}
+\cos
+\left(
+\theta_{flywheel}(t)
+\right)
+=
+0.
+\end{equation}
+
+Assuming
+
+\begin{equation}
+\frac{\mathrm d\theta_{flywheel}(t)}
+     {\mathrm dt}
+\neq
+0,
+\end{equation}
+
+the exploratory equation of motion is written as
+
+\begin{equation}
+\frac{\mathrm d^{2}\theta_{flywheel}(t)}
+     {\mathrm dt^{2}}
++
+\frac{g}
+     {r_{flywheel}}
+\cos
+\left(
+\theta_{flywheel}(t)
+\right)
+=
+0.
+\end{equation}
+
+The characteristic angular velocity is introduced as
+
+\begin{equation}
+\omega_{flywheel}
+=
+\sqrt{
+\frac{g}
+     {r_{flywheel}}
+}.
+\end{equation}
 
 \subsection{Flywheel Torque}
 
@@ -94,7 +371,8 @@ The torque required to accelerate the flywheel is
 \begin{equation}
 \tau_f
 =
-I_f\alpha_f.
+I_f
+\alpha_f.
 \end{equation}
 
 Using
@@ -102,7 +380,8 @@ Using
 \begin{equation}
 \alpha_f
 =
-\frac{d\omega_f}{dt},
+\frac{d\omega_f}
+     {dt},
 \end{equation}
 
 the equation becomes
@@ -110,7 +389,9 @@ the equation becomes
 \begin{equation}
 \tau_f
 =
-I_f\frac{d\omega_f}{dt}.
+I_f
+\frac{d\omega_f}
+     {dt}.
 \end{equation}
 
 The mechanical power transferred to or from the flywheel is
@@ -118,7 +399,8 @@ The mechanical power transferred to or from the flywheel is
 \begin{equation}
 P_f
 =
-\tau_f\omega_f.
+\tau_f
+\omega_f.
 \end{equation}
 
 Consequently,
@@ -126,8 +408,10 @@ Consequently,
 \begin{equation}
 P_f
 =
-I_f\omega_f
-\frac{d\omega_f}{dt}.
+I_f
+\omega_f
+\frac{d\omega_f}
+     {dt}.
 \end{equation}
 
 This is equivalent to the time derivative of the rotational kinetic
@@ -136,7 +420,8 @@ energy:
 \begin{equation}
 P_f
 =
-\frac{dE_f}{dt}.
+\frac{dE_f}
+     {dt}.
 \end{equation}
 
 \subsection{Flywheel Acceleration and Deceleration}
@@ -145,29 +430,36 @@ During an acceleration phase, the flywheel receives positive mechanical
 power and its stored kinetic energy increases:
 
 \begin{equation}
-\frac{dE_f}{dt} > 0.
+\frac{dE_f}
+     {dt}
+>
+0.
 \end{equation}
 
 During a deceleration phase,
 
 \begin{equation}
-\frac{dE_f}{dt} < 0,
+\frac{dE_f}
+     {dt}
+<
+0,
 \end{equation}
 
 and stored rotational energy is transferred to another component of the
 system.
 
-The energy released during deceleration from $\omega_{\mathrm{high}}$ to
-$\omega_{\mathrm{low}}$ is
+The energy released during deceleration from
+$\omega_{\mathrm{high}}$ to $\omega_{\mathrm{low}}$ is
 
 \begin{equation}
 E_{\mathrm{released}}
 =
-\frac{1}{2}I_f
+\frac{1}{2}
+I_f
 \left(
-\omega_{\mathrm{high}}^2
+\omega_{\mathrm{high}}^{2}
 -
-\omega_{\mathrm{low}}^2
+\omega_{\mathrm{low}}^{2}
 \right).
 \end{equation}
 
@@ -182,7 +474,8 @@ viscous-loss model is
 \begin{equation}
 \tau_{\mathrm{loss}}
 =
-c_f\omega_f,
+c_f
+\omega_f,
 \end{equation}
 
 where $c_f$ is an effective rotational damping coefficient.
@@ -192,9 +485,11 @@ The corresponding power loss is
 \begin{equation}
 P_{\mathrm{loss}}
 =
-\tau_{\mathrm{loss}}\omega_f
+\tau_{\mathrm{loss}}
+\omega_f
 =
-c_f\omega_f^2.
+c_f
+\omega_f^{2}.
 \end{equation}
 
 A model including Coulomb friction may additionally be written as
@@ -202,15 +497,250 @@ A model including Coulomb friction may additionally be written as
 \begin{equation}
 \tau_{\mathrm{loss}}
 =
-c_f\omega_f
+c_f
+\omega_f
 +
-\tau_c\operatorname{sgn}(\omega_f),
+\tau_c
+\operatorname{sgn}
+\left(
+\omega_f
+\right),
 \end{equation}
 
 where $\tau_c$ is the Coulomb friction torque.
 
 The choice of loss model can be refined when experimental data become
 available.
+
+\subsection{Motor and Generator Relationships}
+
+The motor power is written as
+
+\begin{equation}
+P_{motor}
+=
+C_{motor}
+\omega_{motor}.
+\end{equation}
+
+The motor angular speed is introduced as
+
+\begin{equation}
+\omega_{motor}
+=
+1500.
+\end{equation}
+
+The motor torque is written as
+
+\begin{equation}
+C_{motor}
+=
+2
+M_{flywheel}
+g
+r_{flywheel}.
+\end{equation}
+
+The mechanical power is written as
+
+\begin{equation}
+P_{m,motor}
+=
+C_{motor}
+\omega_{motor}.
+\end{equation}
+
+Consequently,
+
+\begin{equation}
+P_{m,motor}
+=
+2
+M_{flywheel}
+g
+r_{flywheel}
+\omega_{motor}.
+\end{equation}
+
+If there is no resistance,
+
+\begin{equation}
+P_{e,motor}
+=
+P_{m,motor}.
+\end{equation}
+
+Therefore,
+
+\begin{equation}
+P_{e,motor}
+=
+2
+M_{flywheel}
+g
+r_{flywheel}
+\omega_{motor}.
+\end{equation}
+
+The generator speed is written as
+
+\begin{equation}
+\omega_{generator}
+=
+60
+f_{generator}.
+\end{equation}
+
+For
+
+\begin{equation}
+f_{generator}
+=
+50,
+\end{equation}
+
+one obtains
+
+\begin{equation}
+\omega_{generator}
+=
+3000.
+\end{equation}
+
+The electrical power is written as
+
+\begin{equation}
+P_{e,generator}
+=
+E_{e,generator}
+\omega_{generator}.
+\end{equation}
+
+Equivalently,
+
+\begin{equation}
+E_{e,generator}
+=
+\frac
+    {P_{e,generator}}
+    {\omega_{generator}}.
+\end{equation}
+
+The preliminary model assumes
+
+\begin{equation}
+E_{e,generator}
+=
+E_{m,flywheel}.
+\end{equation}
+
+Therefore,
+
+\begin{equation}
+M_{flywheel}
+\left(
+\frac{\mathrm d\theta_{flywheel}(t)}
+     {\mathrm dt}
+\right)^2
+r_{flywheel}^{2}
++
+2
+M_{flywheel}
+g
+r_{flywheel}
+\sin
+\left(
+\theta_{flywheel}(t)
+\right)
+=
+\frac
+    {P_{e,generator}}
+    {\omega_{generator}}.
+\end{equation}
+
+\subsection{Pulley Relationships}
+
+Let
+
+\begin{equation}
+d_{pulley,motor}
+\end{equation}
+
+be the motor pulley diameter.
+
+Let
+
+\begin{equation}
+d_{pulley,generator}
+\end{equation}
+
+be the generator pulley diameter.
+
+The flywheel angular speed is written as
+
+\begin{equation}
+\omega_{flywheel}
+=
+\frac
+    {d_{pulley,motor}
+     \omega_{motor}}
+    {d_{pulley,flywheel}}.
+\end{equation}
+
+The flywheel pulley diameter is written as
+
+\begin{equation}
+d_{pulley,flywheel}
+=
+\frac
+    {\omega_{generator}
+     d_{pulley,generator}}
+    {\omega_{flywheel}}.
+\end{equation}
+
+The generator pulley diameter is written as
+
+\begin{equation}
+d_{pulley,generator}
+=
+\frac
+    {\omega_{flywheel}
+     d_{pulley,flywheel}}
+    {\omega_{generator}}.
+\end{equation}
+
+The motor pulley diameter is written as
+
+\begin{equation}
+d_{pulley,motor}
+=
+\frac
+    {\omega_{flywheel}
+     d_{pulley,flywheel}}
+    {\omega_{motor}}.
+\end{equation}
+
+With
+
+\begin{equation}
+\theta_{flywheel}(t)
+=
+\frac{\pi}{2},
+\end{equation}
+
+the flywheel mass is written as
+
+\begin{equation}
+M_{flywheel}
+=
+\frac
+    {P_{e,generator}}
+    {2
+     \omega_{generator}
+     g
+     r_{flywheel}}.
+\end{equation}
 
 \subsection{Complete Flywheel Dynamic Equation}
 
@@ -231,7 +761,8 @@ The corresponding equation of motion is
 
 \begin{equation}
 I_f
-\frac{d\omega_f}{dt}
+\frac{d\omega_f}
+     {dt}
 =
 \tau_{\mathrm{input},f}
 -
@@ -251,7 +782,9 @@ storage component.
 For an interval $[t_1,t_2]$, the energy balance can be expressed as
 
 \begin{equation}
-E_f(t_2)-E_f(t_1)
+E_f(t_2)
+-
+E_f(t_1)
 =
 \int_{t_1}^{t_2}
 P_{\mathrm{input},f}\,dt
@@ -270,13 +803,17 @@ In particular, if the flywheel returns to its initial angular velocity
 after a complete operating cycle,
 
 \begin{equation}
-E_f(T)=E_f(0),
+E_f(T)
+=
+E_f(0),
 \end{equation}
 
 then the net change in stored flywheel energy over that cycle is zero:
 
 \begin{equation}
-\Delta E_{f,\mathrm{cycle}}=0.
+\Delta E_{f,\mathrm{cycle}}
+=
+0.
 \end{equation}
 
 The flywheel can therefore redistribute energy within a cycle, but it
@@ -289,7 +826,9 @@ For a periodic operating regime with period $T$, the flywheel state is
 expected to satisfy
 
 \begin{equation}
-\omega_f(t+T)=\omega_f(t)
+\omega_f(t+T)
+=
+\omega_f(t)
 \end{equation}
 
 when the system has reached periodic steady state.
@@ -323,10 +862,10 @@ of energy extraction.
 The flywheel can therefore:
 
 \begin{itemize}
-    \item absorb temporary mechanical power,
-    \item release previously stored mechanical energy,
-    \item reduce short-term angular velocity variations,
-    \item smooth transient torque variations,
+    \item absorb temporary mechanical power;
+    \item release previously stored mechanical energy;
+    \item reduce short-term angular velocity variations;
+    \item smooth transient torque variations;
     \item provide a well-defined rotational state for the
           motor-generator subsystem.
 \end{itemize}
